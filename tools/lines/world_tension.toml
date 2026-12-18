@@ -52,4 +52,8 @@ identifiers = [
 ]
 
 [[production_line.effect]]
+type = "multiply_variable"
+by = -1
+
+[[production_line.effect]]
 type = "add_threat"

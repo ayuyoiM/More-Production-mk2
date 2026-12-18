@@ -18,8 +18,14 @@ mp_cat_lines = {
 		}
 
 		complete_effect = {
-			# debug 下一律按作弊模式处理，否则 research 决策的 available 会挡掉
-			activate_decision = cheat_mode_decision
+			# 未选模式时按作弊模式处理；已有模式时不重置进度变量
+			if = {
+				limit = {
+					NOT = { has_country_flag = normal_mode }
+					NOT = { has_country_flag = cheat_mode }
+				}
+				activate_decision = cheat_mode_decision
+			}
 			activate_decision = operative_slot_research_decision
 			activate_decision = operative_slot_research_2_decision
 			activate_decision = operative_slot_research_3_decision

@@ -3,7 +3,7 @@
 [[production_line]]
 id = "compliance_equipment"
 group = "occupation"
-name_chinese = "顺从度设备"
+name_chinese = "顺从度装备"
 name_english = "Compliance Equipment"
 name_russian = "Оборудование для соответствия"
 country_flag = "mp_tab_occupation"
@@ -16,7 +16,7 @@ texture_file = "gfx/interface/occupation/compliance_icon.dds"
 id = "compliance_equipment_in_warehouse_product"
 year = 1936
 build_cost = 2000
-description_chinese = "人造的顺从度设备！"
+description_chinese = "人造的顺从度装备！"
 description_english = "Artificial compliance equipment!"
 description_russian = "Искусственное оборудование для соответствия!"
 
@@ -24,7 +24,7 @@ description_russian = "Искусственное оборудование дл�
 id = "compliance_equipment_in_warehouse_product_2"
 year = 1938
 build_cost = 500
-description_chinese = "更有效率的人造顺从设备！"
+description_chinese = "更有效率的人造顺从装备！"
 description_english = "More efficient artificial compliance equipment!"
 description_russian = "Более эффективное искусственное оборудование для соответствия!"
 
@@ -32,7 +32,7 @@ description_russian = "Более эффективное искусственн�
 id = "compliance_equipment_in_warehouse_product_3"
 year = 1940
 build_cost = 80
-description_chinese = "最有效率的人造顺从设备！"
+description_chinese = "最有效率的人造顺从装备！"
 description_english = "The most efficient artificial compliance equipment!"
 description_russian = "Наиболее эффективное искусственное оборудование для соответствия!"
 
@@ -43,9 +43,9 @@ identifiers = [
   "compliance_equipment_production_3_research",
 ]
 descriptions_chinese = [
-  "解锁基础服从设备的生产科技。",
-  "解锁中级服从设备的生产科技。",
-  "解锁高级服从设备的生产科技。",
+  "解锁基础服从装备的生产科技。",
+  "解锁中级服从装备的生产科技。",
+  "解锁高级服从装备的生产科技。",
 ]
 descriptions_english = [
   "Unlocks Basic Compliance Equipment Production Technology.",
@@ -61,7 +61,7 @@ descriptions_russian = [
 [[production_line]]
 id = "resistance_equipment"
 group = "occupation"
-name_chinese = "移除抵抗设备"
+name_chinese = "移除抵抗装备"
 name_english = "Resistance Suppression Equipment"
 name_russian = "Оборудование для подавления сопротивления"
 country_flag = "mp_tab_occupation"
@@ -74,7 +74,7 @@ texture_file = "gfx/interface/resistance_icon.dds"
 id = "resistance_equipment_in_warehouse_product"
 year = 1936
 build_cost = 200
-description_chinese = "人造降低抵抗设备！"
+description_chinese = "人造降低抵抗装备！"
 description_english = "Artificial resistance suppression equipment!"
 description_russian = "Искусственное оборудование для подавления сопротивления!"
 
@@ -82,7 +82,7 @@ description_russian = "Искусственное оборудование дл�
 id = "resistance_equipment_in_warehouse_product_2"
 year = 1938
 build_cost = 80
-description_chinese = "更有效率的人造降低抵抗设备！"
+description_chinese = "更有效率的人造降低抵抗装备！"
 description_english = "More efficient artificial resistance suppression equipment!"
 description_russian = "Более эффективное искусственное оборудование для подавления сопротивления!"
 
@@ -90,7 +90,7 @@ description_russian = "Более эффективное искусственн�
 id = "resistance_equipment_in_warehouse_product_3"
 year = 1940
 build_cost = 8
-description_chinese = "最有效率的人造降低抵抗设备！"
+description_chinese = "最有效率的人造降低抵抗装备！"
 description_english = "The most efficient artificial resistance suppression equipment!"
 description_russian = "Наиболее эффективное искусственное оборудование для подавления сопротивления!"
 
@@ -101,9 +101,9 @@ identifiers = [
   "resistance_equipment_production_3_research",
 ]
 descriptions_chinese = [
-  "解锁基础抵抗设备的生产科技。",
-  "解锁中级抵抗设备的生产科技。",
-  "解锁高级抵抗设备的生产科技。",
+  "解锁基础抵抗装备的生产科技。",
+  "解锁中级抵抗装备的生产科技。",
+  "解锁高级抵抗装备的生产科技。",
 ]
 descriptions_english = [
   "Unlocks Basic Resistance Suppression Equipment Production Technology.",
@@ -119,7 +119,7 @@ descriptions_russian = [
 [[production_line]]
 id = "coring_equipment"
 group = "occupation"
-name_chinese = "造核心设备"
+name_chinese = "造核心装备"
 name_english = "Coring Equipment"
 name_russian = "Оборудование для коринга"
 country_flag = "mp_tab_occupation"
@@ -140,7 +140,7 @@ description_russian = "Наконец-то мы можем делать кори
 id = "coring_equipment_in_warehouse_product_2"
 year = 1938
 build_cost = 2000
-description_chinese = "更有效率的造核心设备！"
+description_chinese = "更有效率的造核心装备！"
 description_english = "More efficient coring equipment!"
 description_russian = "Более эффективное оборудование для коринга!"
 
@@ -148,7 +148,7 @@ description_russian = "Более эффективное оборудовани�
 id = "coring_equipment_in_warehouse_product_3"
 year = 1940
 build_cost = 200
-description_chinese = "最有效率的人造核心设备！"
+description_chinese = "最有效率的人造核心装备！"
 description_english = "The most efficient artificial coring equipment!"
 description_russian = "Наиболее эффективное искусственное оборудование для коринга!"
 
@@ -159,9 +159,9 @@ identifiers = [
   "coring_equipment_production_3_research",
 ]
 descriptions_chinese = [
-  "解锁基础造核心设备的生产科技。",
-  "解锁中级造核心设备的生产科技。",
-  "解锁高级核心设备的生产科技。",
+  "解锁基础造核心装备的生产科技。",
+  "解锁中级造核心装备的生产科技。",
+  "解锁高级核心装备的生产科技。",
 ]
 descriptions_english = [
   "Unlocks Basic Coring Equipment Production Technology.",

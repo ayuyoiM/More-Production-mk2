@@ -15,7 +15,7 @@ texture_file = "gfx/interface/autonomy/autonomy_freedom_icon.dds"
 id = "increase_autonomy_in_warehouse_product"
 year = 1936
 build_cost = 500
-description_chinese = "人造提高自治度设备！"
+description_chinese = "人造提高自治度装备！"
 description_english = "Artificial autonomy-increasing equipment!"
 description_russian = "Искусственное оборудование для увеличения автономии!"
 
@@ -23,7 +23,7 @@ description_russian = "Искусственное оборудование дл�
 id = "increase_autonomy_in_warehouse_product_2"
 year = 1938
 build_cost = 100
-description_chinese = "更有效率的人造提高自治度设备！"
+description_chinese = "更有效率的人造提高自治度装备！"
 description_english = "More efficient artificial autonomy-increasing equipment!"
 description_russian = "Более эффективное искусственное оборудование для увеличения автономии!"
 
@@ -31,7 +31,7 @@ description_russian = "Более эффективное искусственн�
 id = "increase_autonomy_in_warehouse_product_3"
 year = 1941
 build_cost = 10
-description_chinese = "最有效率的人造提高自治度设备！"
+description_chinese = "最有效率的人造提高自治度装备！"
 description_english = "The most efficient artificial autonomy-increasing equipment!"
 description_russian = "Наиболее эффективное искусственное оборудование для увеличения автономии!"
 
@@ -72,7 +72,7 @@ texture_file = "gfx/interface/autonomy/autonomy_annex_icon.dds"
 id = "decrease_autonomy_in_warehouse_product"
 year = 1936
 build_cost = 1000
-description_chinese = "人造降低自治度设备！"
+description_chinese = "人造降低自治度装备！"
 description_english = "Artificial autonomy-decreasing equipment!"
 description_russian = "Искусственное оборудование для снижения автономии!"
 
@@ -80,7 +80,7 @@ description_russian = "Искусственное оборудование дл�
 id = "decrease_autonomy_in_warehouse_product_2"
 year = 1938
 build_cost = 100
-description_chinese = "更有效率的人造降低自治度设备！"
+description_chinese = "更有效率的人造降低自治度装备！"
 description_english = "More efficient artificial autonomy-decreasing equipment!"
 description_russian = "Более эффективное искусственное оборудование для снижения автономии!"
 
@@ -88,7 +88,7 @@ description_russian = "Более эффективное искусственн�
 id = "decrease_autonomy_in_warehouse_product_3"
 year = 1941
 build_cost = 20
-description_chinese = "最有效率的人造降低自治度设备！"
+description_chinese = "最有效率的人造降低自治度装备！"
 description_english = "The most efficient artificial autonomy-decreasing equipment!"
 description_russian = "Наиболее эффективное искусственное оборудование для снижения автономии!"
 

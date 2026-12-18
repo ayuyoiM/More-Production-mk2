@@ -139,21 +139,21 @@
   mio_production_3_research: "军工组织 III"
   mio_production_3_research_desc: "解锁高级军工组织生产。"
 
-  # 顺从度设备
+  # 顺从度装备
   compliance_equipment_production_research: "顺从度装备 I"
   compliance_equipment_production_research_desc: "解锁基础服从装备的生产科技。"
   compliance_equipment_production_2_research: "顺从度装备 II"
   compliance_equipment_production_2_research_desc: "解锁中级服从装备的生产科技。"
   compliance_equipment_production_3_research: "顺从度装备 III"
   compliance_equipment_production_3_research_desc: "解锁高级服从装备的生产科技。"
-  # 移除抵抗设备
+  # 移除抵抗装备
   resistance_equipment_production_research: "移除抵抗装备 I"
   resistance_equipment_production_research_desc: "解锁基础抵抗装备的生产科技。"
   resistance_equipment_production_2_research: "移除抵抗装备 II"
   resistance_equipment_production_2_research_desc: "解锁中级抵抗装备的生产科技。"
   resistance_equipment_production_3_research: "移除抵抗装备 III"
   resistance_equipment_production_3_research_desc: "解锁高级抵抗装备的生产科技。"
-  # 造核心设备
+  # 造核心装备
   coring_equipment_production_research: "造核心装备 I"
   coring_equipment_production_research_desc: "解锁基础造核心装备的生产科技。"
   coring_equipment_production_2_research: "造核心装备 II"

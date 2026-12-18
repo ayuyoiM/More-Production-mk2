@@ -191,7 +191,7 @@ mp_cat_research = {
 					has_country_flag = cheat_mode
 				}
 				add_to_variable = {
-					more_production_research_speed_factor = 1
+					more_production_research_speed_factor = 10
 				}
 			}
 			if = {
@@ -269,7 +269,7 @@ mp_cat_research = {
 					has_country_flag = cheat_mode
 				}
 				add_to_variable = {
-					more_production_special_project_speed_factor = 1
+					more_production_special_project_speed_factor = 10
 				}
 			}
 			if = {

@@ -29,7 +29,7 @@ on_actions = {
 
 				divide_variable = {
 					var = democracy_product
-					value = 1
+					value = 100
 				}
 
 				add_popularity = {
@@ -78,7 +78,7 @@ on_actions = {
 
 				divide_variable = {
 					var = communism_product
-					value = 1
+					value = 100
 				}
 
 				add_popularity = {
@@ -127,7 +127,7 @@ on_actions = {
 
 				divide_variable = {
 					var = neutrality_product
-					value = 1
+					value = 100
 				}
 
 				add_popularity = {
@@ -176,7 +176,7 @@ on_actions = {
 
 				divide_variable = {
 					var = fascism_product
-					value = 1
+					value = 100
 				}
 
 				add_popularity = {

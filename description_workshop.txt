@@ -31,3 +31,4 @@ AI 不会使用该模组的功能
 原原模组作者：Space Maze
 原模组作者：我个菜荀子
 [i]LLM 大语言模型[/i]：DeepSeek 4.1 Flash
+[url=https://github.com/ayuyoiM/More-Production-mk2]Github[/url]

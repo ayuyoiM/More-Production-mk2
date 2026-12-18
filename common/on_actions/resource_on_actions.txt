@@ -4,45 +4,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@coal_in_warehouse_product > 4
+					has_variable = mp_res_target_coal_1
+					NOT = {
+						var:mp_res_target_coal_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = coal_product_negative
-					value = var:num_equipment@coal_in_warehouse_product
+				clear_variable = mp_res_target_coal_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_coal_1 }
 				}
-
-				multiply_variable = {
-					var = coal_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = coal_in_warehouse_product
-    				amount = coal_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@coal_in_warehouse_product > 499 }
+					has_variable = mp_res_target_coal_1
+					var:mp_res_target_coal_1 = {
+						has_resources_amount = {
+							resource = coal
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = coal_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_coal_1 = {
+					add_resource = {
+						type = coal
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@coal_in_warehouse_product > 49 }
+					has_variable = mp_res_target_coal_1
+					var:mp_res_target_coal_1 = {
+						has_resources_amount = {
+							resource = coal
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = coal_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_coal_1 = {
 					add_resource = {
 						type = coal
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = coal_product_negative
-					value = 0
 				}
 			}
 		}
@@ -53,45 +219,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@coal_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_coal_2
+					NOT = {
+						var:mp_res_target_coal_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = coal_product_2_negative
-					value = var:num_equipment@coal_in_warehouse_product_2
+				clear_variable = mp_res_target_coal_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_coal_2 }
 				}
-
-				multiply_variable = {
-					var = coal_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = coal_in_warehouse_product_2
-    				amount = coal_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@coal_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_coal_2
+					var:mp_res_target_coal_2 = {
+						has_resources_amount = {
+							resource = coal
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = coal_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_coal_2 = {
+					add_resource = {
+						type = coal
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@coal_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_coal_2
+					var:mp_res_target_coal_2 = {
+						has_resources_amount = {
+							resource = coal
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = coal_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_coal_2 = {
 					add_resource = {
 						type = coal
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = coal_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -102,45 +434,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@coal_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_coal_3
+					NOT = {
+						var:mp_res_target_coal_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = coal_product_3_negative
-					value = var:num_equipment@coal_in_warehouse_product_3
+				clear_variable = mp_res_target_coal_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_coal_3 }
 				}
-
-				multiply_variable = {
-					var = coal_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = coal_in_warehouse_product_3
-    				amount = coal_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = coal
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_coal_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@coal_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_coal_3
+					var:mp_res_target_coal_3 = {
+						has_resources_amount = {
+							resource = coal
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = coal_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_coal_3 = {
+					add_resource = {
+						type = coal
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@coal_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_coal_3
+					var:mp_res_target_coal_3 = {
+						has_resources_amount = {
+							resource = coal
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = coal_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_coal_3 = {
 					add_resource = {
 						type = coal
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = coal_product_3_negative
-					value = 0
 				}
 			}
 		}
@@ -151,45 +649,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@oil_in_warehouse_product > 4
+					has_variable = mp_res_target_oil_1
+					NOT = {
+						var:mp_res_target_oil_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = oil_product_negative
-					value = var:num_equipment@oil_in_warehouse_product
+				clear_variable = mp_res_target_oil_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_oil_1 }
 				}
-
-				multiply_variable = {
-					var = oil_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = oil_in_warehouse_product
-    				amount = oil_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@oil_in_warehouse_product > 499 }
+					has_variable = mp_res_target_oil_1
+					var:mp_res_target_oil_1 = {
+						has_resources_amount = {
+							resource = oil
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = oil_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_oil_1 = {
+					add_resource = {
+						type = oil
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@oil_in_warehouse_product > 49 }
+					has_variable = mp_res_target_oil_1
+					var:mp_res_target_oil_1 = {
+						has_resources_amount = {
+							resource = oil
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = oil_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_oil_1 = {
 					add_resource = {
 						type = oil
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = oil_product_negative
-					value = 0
 				}
 			}
 		}
@@ -200,45 +864,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@oil_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_oil_2
+					NOT = {
+						var:mp_res_target_oil_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = oil_product_2_negative
-					value = var:num_equipment@oil_in_warehouse_product_2
+				clear_variable = mp_res_target_oil_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_oil_2 }
 				}
-
-				multiply_variable = {
-					var = oil_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = oil_in_warehouse_product_2
-    				amount = oil_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@oil_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_oil_2
+					var:mp_res_target_oil_2 = {
+						has_resources_amount = {
+							resource = oil
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = oil_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_oil_2 = {
+					add_resource = {
+						type = oil
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@oil_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_oil_2
+					var:mp_res_target_oil_2 = {
+						has_resources_amount = {
+							resource = oil
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = oil_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_oil_2 = {
 					add_resource = {
 						type = oil
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = oil_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -249,95 +1079,426 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@oil_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_oil_3
+					NOT = {
+						var:mp_res_target_oil_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = oil_product_3_negative
-					value = var:num_equipment@oil_in_warehouse_product_3
+				clear_variable = mp_res_target_oil_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_oil_3 }
 				}
-
-				multiply_variable = {
-					var = oil_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = oil_in_warehouse_product_3
-    				amount = oil_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = oil
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_oil_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@oil_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_oil_3
+					var:mp_res_target_oil_3 = {
+						has_resources_amount = {
+							resource = oil
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = oil_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_oil_3 = {
+					add_resource = {
+						type = oil
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@oil_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_oil_3
+					var:mp_res_target_oil_3 = {
+						has_resources_amount = {
+							resource = oil
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = oil_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_oil_3 = {
 					add_resource = {
 						type = oil
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = oil_product_3_negative
-					value = 0
 				}
 			}
 		}
 	}
 
 	# aluminium Production
-
 	on_daily = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@aluminium_in_warehouse_product > 4
+					has_variable = mp_res_target_aluminium_1
+					NOT = {
+						var:mp_res_target_aluminium_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = aluminium_product_negative
-					value = var:num_equipment@aluminium_in_warehouse_product
+				clear_variable = mp_res_target_aluminium_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_aluminium_1 }
 				}
-
-				multiply_variable = {
-					var = aluminium_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = aluminium_in_warehouse_product
-    				amount = aluminium_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@aluminium_in_warehouse_product > 499 }
+					has_variable = mp_res_target_aluminium_1
+					var:mp_res_target_aluminium_1 = {
+						has_resources_amount = {
+							resource = aluminium
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = aluminium_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_aluminium_1 = {
+					add_resource = {
+						type = aluminium
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@aluminium_in_warehouse_product > 49 }
+					has_variable = mp_res_target_aluminium_1
+					var:mp_res_target_aluminium_1 = {
+						has_resources_amount = {
+							resource = aluminium
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = aluminium_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_aluminium_1 = {
 					add_resource = {
 						type = aluminium
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = aluminium_product_negative
-					value = 0
 				}
 			}
 		}
@@ -348,45 +1509,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@aluminium_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_aluminium_2
+					NOT = {
+						var:mp_res_target_aluminium_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = aluminium_product_2_negative
-					value = var:num_equipment@aluminium_in_warehouse_product_2
+				clear_variable = mp_res_target_aluminium_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_aluminium_2 }
 				}
-
-				multiply_variable = {
-					var = aluminium_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = aluminium_in_warehouse_product_2
-    				amount = aluminium_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@aluminium_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_aluminium_2
+					var:mp_res_target_aluminium_2 = {
+						has_resources_amount = {
+							resource = aluminium
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = aluminium_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_aluminium_2 = {
+					add_resource = {
+						type = aluminium
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@aluminium_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_aluminium_2
+					var:mp_res_target_aluminium_2 = {
+						has_resources_amount = {
+							resource = aluminium
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = aluminium_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_aluminium_2 = {
 					add_resource = {
 						type = aluminium
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = aluminium_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -397,95 +1724,426 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@aluminium_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_aluminium_3
+					NOT = {
+						var:mp_res_target_aluminium_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = aluminium_product_3_negative
-					value = var:num_equipment@aluminium_in_warehouse_product_3
+				clear_variable = mp_res_target_aluminium_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_aluminium_3 }
 				}
-
-				multiply_variable = {
-					var = aluminium_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = aluminium_in_warehouse_product_3
-    				amount = aluminium_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = aluminium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_aluminium_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@aluminium_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_aluminium_3
+					var:mp_res_target_aluminium_3 = {
+						has_resources_amount = {
+							resource = aluminium
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = aluminium_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_aluminium_3 = {
+					add_resource = {
+						type = aluminium
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@aluminium_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_aluminium_3
+					var:mp_res_target_aluminium_3 = {
+						has_resources_amount = {
+							resource = aluminium
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = aluminium_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_aluminium_3 = {
 					add_resource = {
 						type = aluminium
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = aluminium_product_3_negative
-					value = 0
 				}
 			}
 		}
 	}
 
 	# rubber Production
-
 	on_daily = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@rubber_in_warehouse_product > 4
+					has_variable = mp_res_target_rubber_1
+					NOT = {
+						var:mp_res_target_rubber_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = rubber_product_negative
-					value = var:num_equipment@rubber_in_warehouse_product
+				clear_variable = mp_res_target_rubber_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_rubber_1 }
 				}
-
-				multiply_variable = {
-					var = rubber_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = rubber_in_warehouse_product
-    				amount = rubber_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@rubber_in_warehouse_product > 499 }
+					has_variable = mp_res_target_rubber_1
+					var:mp_res_target_rubber_1 = {
+						has_resources_amount = {
+							resource = rubber
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = rubber_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_rubber_1 = {
+					add_resource = {
+						type = rubber
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@rubber_in_warehouse_product > 49 }
+					has_variable = mp_res_target_rubber_1
+					var:mp_res_target_rubber_1 = {
+						has_resources_amount = {
+							resource = rubber
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = rubber_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_rubber_1 = {
 					add_resource = {
 						type = rubber
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = rubber_product_negative
-					value = 0
 				}
 			}
 		}
@@ -496,45 +2154,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@rubber_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_rubber_2
+					NOT = {
+						var:mp_res_target_rubber_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = rubber_product_2_negative
-					value = var:num_equipment@rubber_in_warehouse_product_2
+				clear_variable = mp_res_target_rubber_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_rubber_2 }
 				}
-
-				multiply_variable = {
-					var = rubber_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = rubber_in_warehouse_product_2
-    				amount = rubber_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@rubber_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_rubber_2
+					var:mp_res_target_rubber_2 = {
+						has_resources_amount = {
+							resource = rubber
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = rubber_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_rubber_2 = {
+					add_resource = {
+						type = rubber
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@rubber_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_rubber_2
+					var:mp_res_target_rubber_2 = {
+						has_resources_amount = {
+							resource = rubber
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = rubber_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_rubber_2 = {
 					add_resource = {
 						type = rubber
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = rubber_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -545,95 +2369,426 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@rubber_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_rubber_3
+					NOT = {
+						var:mp_res_target_rubber_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = rubber_product_3_negative
-					value = var:num_equipment@rubber_in_warehouse_product_3
+				clear_variable = mp_res_target_rubber_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_rubber_3 }
 				}
-
-				multiply_variable = {
-					var = rubber_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = rubber_in_warehouse_product_3
-    				amount = rubber_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = rubber
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_rubber_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@rubber_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_rubber_3
+					var:mp_res_target_rubber_3 = {
+						has_resources_amount = {
+							resource = rubber
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = rubber_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_rubber_3 = {
+					add_resource = {
+						type = rubber
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@rubber_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_rubber_3
+					var:mp_res_target_rubber_3 = {
+						has_resources_amount = {
+							resource = rubber
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = rubber_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_rubber_3 = {
 					add_resource = {
 						type = rubber
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = rubber_product_3_negative
-					value = 0
 				}
 			}
 		}
 	}
 
 	# steel Production
-
 	on_daily = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@steel_in_warehouse_product > 4
+					has_variable = mp_res_target_steel_1
+					NOT = {
+						var:mp_res_target_steel_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = steel_product_negative
-					value = var:num_equipment@steel_in_warehouse_product
+				clear_variable = mp_res_target_steel_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_steel_1 }
 				}
-
-				multiply_variable = {
-					var = steel_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = steel_in_warehouse_product
-    				amount = steel_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@steel_in_warehouse_product > 499 }
+					has_variable = mp_res_target_steel_1
+					var:mp_res_target_steel_1 = {
+						has_resources_amount = {
+							resource = steel
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = steel_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_steel_1 = {
+					add_resource = {
+						type = steel
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@steel_in_warehouse_product > 49 }
+					has_variable = mp_res_target_steel_1
+					var:mp_res_target_steel_1 = {
+						has_resources_amount = {
+							resource = steel
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = steel_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_steel_1 = {
 					add_resource = {
 						type = steel
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = steel_product_negative
-					value = 0
 				}
 			}
 		}
@@ -644,45 +2799,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@steel_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_steel_2
+					NOT = {
+						var:mp_res_target_steel_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = steel_product_2_negative
-					value = var:num_equipment@steel_in_warehouse_product_2
+				clear_variable = mp_res_target_steel_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_steel_2 }
 				}
-
-				multiply_variable = {
-					var = steel_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = steel_in_warehouse_product_2
-    				amount = steel_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@steel_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_steel_2
+					var:mp_res_target_steel_2 = {
+						has_resources_amount = {
+							resource = steel
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = steel_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_steel_2 = {
+					add_resource = {
+						type = steel
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@steel_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_steel_2
+					var:mp_res_target_steel_2 = {
+						has_resources_amount = {
+							resource = steel
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = steel_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_steel_2 = {
 					add_resource = {
 						type = steel
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = steel_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -693,95 +3014,426 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@steel_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_steel_3
+					NOT = {
+						var:mp_res_target_steel_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = steel_product_3_negative
-					value = var:num_equipment@steel_in_warehouse_product_3
+				clear_variable = mp_res_target_steel_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_steel_3 }
 				}
-
-				multiply_variable = {
-					var = steel_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = steel_in_warehouse_product_3
-    				amount = steel_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = steel
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_steel_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@steel_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_steel_3
+					var:mp_res_target_steel_3 = {
+						has_resources_amount = {
+							resource = steel
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = steel_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_steel_3 = {
+					add_resource = {
+						type = steel
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@steel_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_steel_3
+					var:mp_res_target_steel_3 = {
+						has_resources_amount = {
+							resource = steel
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = steel_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_steel_3 = {
 					add_resource = {
 						type = steel
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = steel_product_3_negative
-					value = 0
 				}
 			}
 		}
 	}
 
 	# tungsten Production
-
 	on_daily = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@tungsten_in_warehouse_product > 4
+					has_variable = mp_res_target_tungsten_1
+					NOT = {
+						var:mp_res_target_tungsten_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = tungsten_product_negative
-					value = var:num_equipment@tungsten_in_warehouse_product
+				clear_variable = mp_res_target_tungsten_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_tungsten_1 }
 				}
-
-				multiply_variable = {
-					var = tungsten_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = tungsten_in_warehouse_product
-    				amount = tungsten_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@tungsten_in_warehouse_product > 499 }
+					has_variable = mp_res_target_tungsten_1
+					var:mp_res_target_tungsten_1 = {
+						has_resources_amount = {
+							resource = tungsten
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = tungsten_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_tungsten_1 = {
+					add_resource = {
+						type = tungsten
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@tungsten_in_warehouse_product > 49 }
+					has_variable = mp_res_target_tungsten_1
+					var:mp_res_target_tungsten_1 = {
+						has_resources_amount = {
+							resource = tungsten
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = tungsten_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_tungsten_1 = {
 					add_resource = {
 						type = tungsten
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = tungsten_product_negative
-					value = 0
 				}
 			}
 		}
@@ -792,45 +3444,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@tungsten_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_tungsten_2
+					NOT = {
+						var:mp_res_target_tungsten_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = tungsten_product_2_negative
-					value = var:num_equipment@tungsten_in_warehouse_product_2
+				clear_variable = mp_res_target_tungsten_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_tungsten_2 }
 				}
-
-				multiply_variable = {
-					var = tungsten_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = tungsten_in_warehouse_product_2
-    				amount = tungsten_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@tungsten_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_tungsten_2
+					var:mp_res_target_tungsten_2 = {
+						has_resources_amount = {
+							resource = tungsten
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = tungsten_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_tungsten_2 = {
+					add_resource = {
+						type = tungsten
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@tungsten_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_tungsten_2
+					var:mp_res_target_tungsten_2 = {
+						has_resources_amount = {
+							resource = tungsten
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = tungsten_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_tungsten_2 = {
 					add_resource = {
 						type = tungsten
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = tungsten_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -841,95 +3659,426 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@tungsten_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_tungsten_3
+					NOT = {
+						var:mp_res_target_tungsten_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = tungsten_product_3_negative
-					value = var:num_equipment@tungsten_in_warehouse_product_3
+				clear_variable = mp_res_target_tungsten_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_tungsten_3 }
 				}
-
-				multiply_variable = {
-					var = tungsten_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = tungsten_in_warehouse_product_3
-    				amount = tungsten_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = tungsten
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_tungsten_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@tungsten_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_tungsten_3
+					var:mp_res_target_tungsten_3 = {
+						has_resources_amount = {
+							resource = tungsten
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = tungsten_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_tungsten_3 = {
+					add_resource = {
+						type = tungsten
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@tungsten_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_tungsten_3
+					var:mp_res_target_tungsten_3 = {
+						has_resources_amount = {
+							resource = tungsten
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = tungsten_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_tungsten_3 = {
 					add_resource = {
 						type = tungsten
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = tungsten_product_3_negative
-					value = 0
 				}
 			}
 		}
 	}
 
 	# chromium Production
-
 	on_daily = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@chromium_in_warehouse_product > 4
+					has_variable = mp_res_target_chromium_1
+					NOT = {
+						var:mp_res_target_chromium_1 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = chromium_product_negative
-					value = var:num_equipment@chromium_in_warehouse_product
+				clear_variable = mp_res_target_chromium_1
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_chromium_1 }
 				}
-
-				multiply_variable = {
-					var = chromium_product_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = chromium_in_warehouse_product
-    				amount = chromium_product_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_1
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_1
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_1
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@chromium_in_warehouse_product > 499 }
+					has_variable = mp_res_target_chromium_1
+					var:mp_res_target_chromium_1 = {
+						has_resources_amount = {
+							resource = chromium
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = chromium_in_warehouse_product
+					amount = -500
+				}
+				var:mp_res_target_chromium_1 = {
+					add_resource = {
+						type = chromium
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@chromium_in_warehouse_product > 49 }
+					has_variable = mp_res_target_chromium_1
+					var:mp_res_target_chromium_1 = {
+						has_resources_amount = {
+							resource = chromium
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = chromium_in_warehouse_product
+					amount = -50
+				}
+				var:mp_res_target_chromium_1 = {
 					add_resource = {
 						type = chromium
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = chromium_product_negative
-					value = 0
 				}
 			}
 		}
@@ -940,45 +4089,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@chromium_in_warehouse_product_2 > 4
+					has_variable = mp_res_target_chromium_2
+					NOT = {
+						var:mp_res_target_chromium_2 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = chromium_product_2_negative
-					value = var:num_equipment@chromium_in_warehouse_product_2
+				clear_variable = mp_res_target_chromium_2
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_chromium_2 }
 				}
-
-				multiply_variable = {
-					var = chromium_product_2_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = chromium_in_warehouse_product_2
-    				amount = chromium_product_2_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_2
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_2
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_2
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@chromium_in_warehouse_product_2 > 499 }
+					has_variable = mp_res_target_chromium_2
+					var:mp_res_target_chromium_2 = {
+						has_resources_amount = {
+							resource = chromium
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = chromium_in_warehouse_product_2
+					amount = -500
+				}
+				var:mp_res_target_chromium_2 = {
+					add_resource = {
+						type = chromium
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@chromium_in_warehouse_product_2 > 49 }
+					has_variable = mp_res_target_chromium_2
+					var:mp_res_target_chromium_2 = {
+						has_resources_amount = {
+							resource = chromium
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = chromium_in_warehouse_product_2
+					amount = -50
+				}
+				var:mp_res_target_chromium_2 = {
 					add_resource = {
 						type = chromium
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = chromium_product_2_negative
-					value = 0
 				}
 			}
 		}
@@ -989,45 +4304,211 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					
-					check_variable = {
-						var:num_equipment@chromium_in_warehouse_product_3 > 4
+					has_variable = mp_res_target_chromium_3
+					NOT = {
+						var:mp_res_target_chromium_3 = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
 					}
 				}
-				
-				set_variable = {
-					var = chromium_product_3_negative
-					value = var:num_equipment@chromium_in_warehouse_product_3
+				clear_variable = mp_res_target_chromium_3
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = mp_res_target_chromium_3 }
 				}
-
-				multiply_variable = {
-					var = chromium_product_3_negative
-					value = -1
-				}
-				
-				
-				########################################################
-
-				add_equipment_to_stockpile = {
-    				type = chromium_in_warehouse_product_3
-    				amount = chromium_product_3_negative
-    				# producer = ROOT
-				}
-
-				every_state = {
+				if = {
 					limit = {
-						is_controlled_by = ROOT
-						is_capital = yes
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
 					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 4
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 3
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 2
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 1
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_3
+							value = THIS
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_state = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+					}
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							infrastructure > 0
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_3
+							value = THIS
+						}
+					}
+				}
+				else = {
+					random_state = {
+						limit = {
+							is_controlled_by = ROOT
+							has_resources_amount = {
+								resource = chromium
+								amount < 996
+							}
+						}
+						set_variable = {
+							var = ROOT.mp_res_target_chromium_3
+							value = THIS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var:num_equipment@chromium_in_warehouse_product_3 > 499 }
+					has_variable = mp_res_target_chromium_3
+					var:mp_res_target_chromium_3 = {
+						has_resources_amount = {
+							resource = chromium
+							amount < 951
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = chromium_in_warehouse_product_3
+					amount = -500
+				}
+				var:mp_res_target_chromium_3 = {
+					add_resource = {
+						type = chromium
+						amount = 50
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var:num_equipment@chromium_in_warehouse_product_3 > 49 }
+					has_variable = mp_res_target_chromium_3
+					var:mp_res_target_chromium_3 = {
+						has_resources_amount = {
+							resource = chromium
+							amount < 996
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = chromium_in_warehouse_product_3
+					amount = -50
+				}
+				var:mp_res_target_chromium_3 = {
 					add_resource = {
 						type = chromium
 						amount = 5
 					}
-				}
-				
-				set_variable = {
-					var = chromium_product_3_negative
-					value = 0
 				}
 			}
 		}

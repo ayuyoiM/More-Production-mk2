@@ -15,7 +15,7 @@ texture_file = "gfx/texticons/doctrine_mastery_texticon.dds"
 id = "doctrine_in_warehouse_product"
 year = 1936
 build_cost = 30
-description_chinese = "人造学说精通点！"
+description_chinese = "人造学说精通度！"
 description_english = "Synthetic doctrine mastery!"
 description_russian = "Синтетическое мастерство доктрин!"
 
@@ -23,7 +23,7 @@ description_russian = "Синтетическое мастерство докт�
 id = "doctrine_in_warehouse_product_2"
 year = 1938
 build_cost = 15
-description_chinese = "更有效率的人造学说精通点！"
+description_chinese = "更有效率的人造学说精通度！"
 description_english = "More efficient synthetic doctrine mastery!"
 description_russian = "Более эффективное синтетическое мастерство доктрин!"
 
@@ -31,7 +31,7 @@ description_russian = "Более эффективное синтетическ�
 id = "doctrine_in_warehouse_product_3"
 year = 1941
 build_cost = 5
-description_chinese = "最有效率的人造学说精通点！"
+description_chinese = "最有效率的人造学说精通度！"
 description_english = "The most efficient synthetic doctrine mastery!"
 description_russian = "Самое эффективное синтетическое мастерство доктрин!"
 

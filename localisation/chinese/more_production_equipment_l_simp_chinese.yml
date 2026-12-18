@@ -139,21 +139,21 @@
   mio_in_warehouse_product_3: "军工组织 III"
   mio_in_warehouse_product_3_desc: "最有效率的人造军工组织资金！"
 
-  # 顺从度设备
+  # 顺从度装备
   compliance_equipment_in_warehouse_product: "顺从度装备 I"
   compliance_equipment_in_warehouse_product_desc: "人造的顺从度装备！"
   compliance_equipment_in_warehouse_product_2: "顺从度装备 II"
   compliance_equipment_in_warehouse_product_2_desc: "更有效率的人造顺从装备！"
   compliance_equipment_in_warehouse_product_3: "顺从度装备 III"
   compliance_equipment_in_warehouse_product_3_desc: "最有效率的人造顺从装备！"
-  # 移除抵抗设备
+  # 移除抵抗装备
   resistance_equipment_in_warehouse_product: "移除抵抗装备 I"
   resistance_equipment_in_warehouse_product_desc: "人造降低抵抗装备！"
   resistance_equipment_in_warehouse_product_2: "移除抵抗装备 II"
   resistance_equipment_in_warehouse_product_2_desc: "更有效率的人造降低抵抗装备！"
   resistance_equipment_in_warehouse_product_3: "移除抵抗装备 III"
   resistance_equipment_in_warehouse_product_3_desc: "最有效率的人造降低抵抗装备！"
-  # 造核心设备
+  # 造核心装备
   coring_equipment_in_warehouse_product: "造核心装备 I"
   coring_equipment_in_warehouse_product_desc: "我们终于可以在钢四造核心啦！"
   coring_equipment_in_warehouse_product_2: "造核心装备 II"

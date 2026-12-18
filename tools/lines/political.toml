@@ -120,7 +120,7 @@ descriptions_russian = [
 
 [[production_line.effect]]
 type = "divide_variable"
-by = 1
+by = 100
 
 [[production_line.effect]]
 type = "add_stability"
@@ -184,7 +184,7 @@ descriptions_russian = [
 
 [[production_line.effect]]
 type = "divide_variable"
-by = 1
+by = 100
 
 [[production_line.effect]]
 type = "add_war_support"

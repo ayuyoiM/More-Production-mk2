@@ -68,6 +68,11 @@ on_actions = {
 					amount = world_tension_decrease_product_negative
 				}
 
+				multiply_variable = {
+					var = world_tension_decrease_product
+					value = -1
+				}
+
 				add_threat = world_tension_decrease_product
 
 				set_variable = {
