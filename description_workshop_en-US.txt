@@ -11,14 +11,15 @@ If you find any bugs, please report them in the Steam comments.
 [*]Military industrial organizations;
 [*]Doctrines;
 [*]Production efficiency;
-[*]Construction speed.
+[*]Construction speed;
+[*]Nuclear weapons content.
 [/list]
 
 [h2]Numeric caps[/h2]
 Factory output, production efficiency, construction speed, intel decryption, research speed and special project speed are all capped, defaulting to the Standard tier at +1000%.
 Switch between four tiers in the "Value Tuning" category: Loose +10000%, Standard +1000%, Strict +100%, or pick "Unlimited" to lift the cap.
 The same page has ten fine-tune steps, from ±1% to ±10000%, so you can land on whatever number you want.
-Production efficiency hits the game's own hard ceiling at +10000%; anything higher has no effect.
+Production efficiency at +10000% gives zero bonus because of HOI4's mysterious code; anything higher makes the numbers explode.
 Unlimited lets factory output and production efficiency feed each other; the numbers will explode and ruin the save. Choose with care.
 Point-based values such as research points, manpower and MIO funds are not capped.
 
@@ -31,3 +32,8 @@ Compatible version: HOI4 1.20.*
 Original original mod author: Space Maze
 Original mod author: 我个菜荀子
 [i]LLM[/i] (aka AI): DeepSeek 4.1 Flash
+[url=https://github.com/ayuyoiM/More-Production-mk2]Github[/url]
+
+[h3]A few random thoughts[/h3]
+If you want custom values, I recommend [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3211266030]Modifier GUI (Chinese version)[/url]
+This mod can only give you a bit of novelty; relying on it as your main approach gets painful.

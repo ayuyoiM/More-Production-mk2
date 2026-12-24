@@ -69,6 +69,21 @@ mp_cat_lines = {
 			activate_decision = doctrine_research_decision
 			activate_decision = doctrine_research_2_decision
 			activate_decision = doctrine_research_3_decision
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = cheat_mode
+						is_debug = yes
+						is_special_project_completed = sp:sp_nuclear_bomb
+					}
+				}
+				activate_decision = nuclear_bomb_research_decision
+				activate_decision = nuclear_bomb_research_2_decision
+				activate_decision = nuclear_bomb_research_3_decision
+				activate_decision = nuclear_efficiency_research_decision
+				activate_decision = nuclear_efficiency_research_2_decision
+				activate_decision = nuclear_efficiency_research_3_decision
+			}
 		}
 
 		ai_will_do = { factor = 0 }
@@ -98,6 +113,7 @@ mp_cat_lines = {
 			clr_country_flag = mp_tab_mio
 			clr_country_flag = mp_tab_occupation
 			clr_country_flag = mp_tab_doctrine
+			clr_country_flag = mp_tab_nuclear
 		}
 
 		ai_will_do = { factor = 0 }

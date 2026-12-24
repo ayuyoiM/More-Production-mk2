@@ -206,6 +206,8 @@ def render_effects(line, tier):
                 INDENT * 5 + "amount = " + temp,
                 INDENT * 4 + "}",
             ]
+        elif kind == "add_nuclear_bombs":
+            out.append(INDENT * 4 + "add_nuclear_bombs = " + temp)
         elif kind == "clamp_variable":
             # 老存档没有 mp_loop_cap 变量，跳过 clamp，避免把加成清成 0
             out += [

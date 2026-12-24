@@ -139,6 +139,21 @@
   mio_production_3_research: "军工组织 III"
   mio_production_3_research_desc: "解锁高级军工组织生产。"
 
+  # 核弹制造
+  nuclear_bomb_production_research: "核弹制造 I"
+  nuclear_bomb_production_research_desc: "解锁初级核弹制造设备。"
+  nuclear_bomb_production_2_research: "核弹制造 II"
+  nuclear_bomb_production_2_research_desc: "解锁中级核弹制造设备。"
+  nuclear_bomb_production_3_research: "核弹制造 III"
+  nuclear_bomb_production_3_research_desc: "解锁高级核弹制造设备。"
+  # 核弹生产效率
+  nuclear_efficiency_production_research: "核弹生产效率 I"
+  nuclear_efficiency_production_research_desc: "解锁初级核弹生产效率设备。"
+  nuclear_efficiency_production_2_research: "核弹生产效率 II"
+  nuclear_efficiency_production_2_research_desc: "解锁中级核弹生产效率设备。"
+  nuclear_efficiency_production_3_research: "核弹生产效率 III"
+  nuclear_efficiency_production_3_research_desc: "解锁高级核弹生产效率设备。"
+
   # 顺从度装备
   compliance_equipment_production_research: "顺从度装备 I"
   compliance_equipment_production_research_desc: "解锁基础服从装备的生产科技。"

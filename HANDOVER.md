@@ -1,6 +1,6 @@
 # More_Production_coal 交接文档
 
-最后更新：模组版本 1.3.6 / HOI4 1.20.*
+最后更新：模组版本 1.3.7 / HOI4 1.20.*
 
 ## 一、位置
 
@@ -24,11 +24,11 @@ common/
     flag_decision.txt                          模式选择（作弊/正常）
     production_lines.txt                       生产线管理：三个大类的启用/停用总开关 + 占领自动化
     cap_decisions.txt                          调整数值：正反馈上限四档 + 十档微调步长
-    <类别>_production_decisions.txt            15 个，各类研究决策 + 细类开关
+    <类别>_production_decisions.txt            16 个，各类研究决策 + 细类开关
     debug_production_decisions.txt             调试：一键解锁（仅 -debug）
-  units/equipment/<类别>_equipment.txt         15 个，虚拟装备定义
-  technologies/<类别>_tech.txt                 15 个，解锁装备的科技
-  on_actions/<类别>_on_actions.txt             15 个，定期转换逻辑
+  units/equipment/<类别>_equipment.txt         16 个，虚拟装备定义
+  technologies/<类别>_tech.txt                 16 个，解锁装备的科技
+  on_actions/<类别>_on_actions.txt             16 个，定期转换逻辑
   on_actions/more_production_misc_on_actions.txt  手写，维护决策提示用的换算值
   dynamic_modifiers/more_production_modifiers.txt
 localisation/{chinese,english,russian}/        三语言，各 4 个 yml
@@ -147,7 +147,10 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 11. **`clamp_variable` 的 `max` 引用变量前要判存在**
     `max = mp_loop_cap` 这种写法，变量不存在时按 0 处理，会把已有加成一次性清空。生成器现在给 clamp 外面包了 `check_variable = { mp_loop_cap > 0 }`，老存档没有这个变量时直接跳过封顶。以后加新的可调上限照这个写法。
 
-12. **资源线的结算脚本是手写的**
+12. **核弹线产出不是装备库存**
+    核弹是国家计数，结算用 `add_nuclear_bombs`，不是 `add_equipment_to_stockpile`。正常模式门槛 `is_special_project_completed = sp:sp_nuclear_bomb`；作弊模式豁免并在第一档研究决策直接 `complete_special_project` 全部核相关特殊项目（`sp_nuclear_reactor`、`sp_commercial_nuclear_reactor`、`sp_nuclear_engines`、`sp_nuclear_bomb`、`sp_thermo_nuclear_bomb`、`sp_nuclear_warheads`），并给 `nukes`、`atomic_research`、`experimental_rockets`、`advanced_large_airframe` 科技。本机有 BBA，战略轰炸机走设计器科技树（`iw_large_airframe` 是战间期大型机身），旧 `strategic_bomber1` 不生效。核突袭要 10 架战略轰炸机，作弊模式只给科技，飞机还得自己去设计。
+
+13. **资源线的结算脚本是手写的**
     `tools/lines/resource.toml` 标了 `actions = "manual"`，`common/on_actions/resource_on_actions.txt` 不归生成器管，改资源结算直接改这个文件，别去 toml 里找；`gen.py --check` 也不比对它。当前逻辑：两档 10:1（库存 ≥ 500 扣 500 给 50，≥ 50 扣 50 给 5）、软上限 1000、每个块用国家变量固定一个目标州，按基础设施 5→0 选，州到 996 或被占才换。
 
 ## 七、当前状态
@@ -168,7 +171,7 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 - 学说 / 军工组织 / 情报破译三条线成本改为 30 / 15 / 5，情报结算除 100
 - 工厂线新增生产效率生产项（成本 1000 / 500 / 100，结算除 100，喂 `production_factory_efficiency_gain_factor` 和 `production_factory_max_efficiency_factor`）
 - 工厂线新增建设速度（喂 `production_speed_buildings_factor`）
-- 核弹制造生产线已移除（原版核弹靠特殊项目产出，这条线收益绕、门槛还卡在特殊项目上）
+- 核弹制造生产线已恢复，改为每周结算直接加核弹库存（`add_nuclear_bombs`），每件换 1 枚；同组另有核弹生产效率线，结算加 `more_production_nuclear_production_factor`（映射原版 `nuclear_production_factor`，每点 2555 天多产 1 枚核弹）。正常模式需先完成原版 `sp_nuclear_bomb` 特殊项目，作弊模式跳过门槛并在第一档研究决策直接完成全部核相关特殊项目（`sp_nuclear_reactor`、`sp_commercial_nuclear_reactor`、`sp_nuclear_engines`、`sp_nuclear_bomb`、`sp_thermo_nuclear_bomb`、`sp_nuclear_warheads`），并给 `nukes`、`atomic_research`、`experimental_rockets`、`advanced_large_airframe` 科技；效率线第一档研究决策前置核弹制造线科技 `nuclear_bomb_production_research`，`production_dymanic_modifier` 在模式选择（作弊/正常两处）挂载，不再挂在工厂线研究决策里；debug 下核弹线判定与作弊模式一致（visible/available 放行、第一档给套件、免科研点、一键解锁也放行）
 - 装备 / 科技 / 每周结算 / 图标 / 装备名与科技名改由 `tools/gen.py` 从 `tools/lines/*.toml` 生成
 - `tools/check.py` 静态校验：括号、逗号、重名精灵、多帧贴图、本地化键覆盖、变量初始化
 - `tools/format_txt.py` 统一 txt 缩进为 tab
@@ -183,4 +186,4 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 未做：
 - `mod_summary.md` 已过时，内容被本文档取代，可以删
 - 生产线管理分类的描述没做出来：普通分类不支持 `desc`，动态分类要按国家写 `custom_icon`，做不出通用描述
-- 有 11 条线整条三档都不配 `resources`（agency 一条、autonomy 两条、factory 六条、核弹线已删），生产不消耗资源，暂时不补
+- 有 13 条线整条三档都不配 `resources`（agency 一条、autonomy 两条、factory 六条、核弹线一条、核弹生产效率一条），生产不消耗资源，暂时不补

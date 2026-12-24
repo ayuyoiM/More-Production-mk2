@@ -139,6 +139,21 @@
   mio_in_warehouse_product_3: "ВПО III"
   mio_in_warehouse_product_3_desc: "Самые эффективные синтетические средства ВПО!"
 
+  # Производство ядерных бомб
+  nuclear_bomb_in_warehouse_product: "Производство ядерных бомб I"
+  nuclear_bomb_in_warehouse_product_desc: "Искусственные ядерные бомбы!"
+  nuclear_bomb_in_warehouse_product_2: "Производство ядерных бомб II"
+  nuclear_bomb_in_warehouse_product_2_desc: "Более эффективные ядерные бомбы!"
+  nuclear_bomb_in_warehouse_product_3: "Производство ядерных бомб III"
+  nuclear_bomb_in_warehouse_product_3_desc: "Наиболее эффективные ядерные бомбы!"
+  # Эффективность производства ядерных бомб
+  nuclear_efficiency_in_warehouse_product: "Эффективность производства ядерных бомб I"
+  nuclear_efficiency_in_warehouse_product_desc: "Искусственная эффективность производства ядерных бомб!"
+  nuclear_efficiency_in_warehouse_product_2: "Эффективность производства ядерных бомб II"
+  nuclear_efficiency_in_warehouse_product_2_desc: "Более эффективная эффективность производства ядерных бомб!"
+  nuclear_efficiency_in_warehouse_product_3: "Эффективность производства ядерных бомб III"
+  nuclear_efficiency_in_warehouse_product_3_desc: "Наиболее эффективная эффективность производства ядерных бомб!"
+
   # Оборудование для соответствия
   compliance_equipment_in_warehouse_product: "Оборудование для соответствия I"
   compliance_equipment_in_warehouse_product_desc: "Искусственное оборудование для соответствия!"

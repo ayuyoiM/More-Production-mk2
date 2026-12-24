@@ -88,6 +88,9 @@ flag_decision = {
 				add_dynamic_modifier = {
 				    modifier = research_speed_dymanic_modifier
 			    }
+				add_dynamic_modifier = {
+					modifier = production_dymanic_modifier
+				}
 			}
 		}
 
@@ -180,7 +183,11 @@ flag_decision = {
 				set_variable = {
 					var = mp_loop_cap
 					value = 10
-				}            }
+				}
+				add_dynamic_modifier = {
+					modifier = production_dymanic_modifier
+				}
+			}
 		}
 
     	ai_will_do = { factor = 0 }

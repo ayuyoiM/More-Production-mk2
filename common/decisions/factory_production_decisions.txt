@@ -79,9 +79,6 @@ mp_cat_civilian = {
 				construction_speed_production_research = 1
 				production_efficiency_production_research = 1
 			}
-			add_dynamic_modifier = {
-				modifier = production_dymanic_modifier
-			}
 		}
 
     	ai_will_do = { factor = 0 }

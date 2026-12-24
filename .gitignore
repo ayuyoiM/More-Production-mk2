@@ -1,4 +1,30 @@
-/tools/__pycache__
-/tools/gen_test_*
-/.tmp_head
-/tools/lines_imported
+*
+!.editorconfig
+!.gitattributes
+!.gitignore
+
+!/common/
+!/gfx/
+!/interface/
+!/localisation/
+
+!/common/**
+!/gfx/**
+!/interface/**
+!/localisation/**
+
+# 工具
+!/tools/
+!/tools/*.py
+!/tools/lines/
+!/tools/lines/**
+
+# 根目录
+!/description_workshop_en-US.txt
+!/description_workshop.txt
+!/descriptor.mod
+!/CHANGELOG.md
+!/EFFECT_CANDIDATES.md
+!/HANDOVER.md
+!/README.md
+!/LICENSE
