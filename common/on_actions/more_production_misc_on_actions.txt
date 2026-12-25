@@ -37,6 +37,25 @@ on_actions = {
 					}
 				}
 			}
+
+			# 1.3.7 把生产类动态修饰符的挂载挪进了模式决策（fire_only_once），
+			# 老存档已经点过模式决策就补不上，这里兜底补挂。
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = cheat_mode
+						has_country_flag = normal_mode
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = production_dymanic_modifier
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = production_dymanic_modifier
+				}
+			}
 		}
 	}
 
