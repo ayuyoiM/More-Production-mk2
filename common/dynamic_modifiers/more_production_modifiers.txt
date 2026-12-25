@@ -1,5 +1,5 @@
 research_speed_dymanic_modifier = {
-	enable = { always = yes}
+	enable = { is_ai = no }
 
 	icon = GFX_idea_generic_research_bonus
 
@@ -7,8 +7,8 @@ research_speed_dymanic_modifier = {
 	special_project_speed_factor = more_production_special_project_speed_factor
 }
 
-production_dymanic_modifier = { 
-	enable = {always = yes} 
+production_dymanic_modifier = {
+	enable = { is_ai = no }
 
 	icon = GFX_idea_generic_production_bonus
 
@@ -21,8 +21,8 @@ production_dymanic_modifier = {
 	nuclear_production_factor = more_production_nuclear_production_factor
 }
 
-operative_dymanic_modifier = { 
-	enable = {always = yes} 
+operative_dymanic_modifier = {
+	enable = { is_ai = no }
 
 	icon = GFX_idea_generic_spy_intel
 
@@ -30,7 +30,7 @@ operative_dymanic_modifier = {
 }
 
 intel_decryption_dymanic_modifier = {
-	enable = { always = yes }
+	enable = { is_ai = no }
 
 	icon = GFX_idea_generic_spy_intel
 
