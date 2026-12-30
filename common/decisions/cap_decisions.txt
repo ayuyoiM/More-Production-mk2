@@ -2,7 +2,7 @@ mp_cat_cap = {
 
 	# ---------- 生产效率增长硬上限开关 ----------
 	# 本体对生产效率增长修正约在 90.5 倍（+9050%）处溢出翻符号，
-	# 结算时额外封顶 90（+9000%）；解除开关后只剩全局 mp_loop_cap 管着。
+	# 结算时额外封顶 10（+1000%）；解除开关后只剩全局 mp_loop_cap 管着。
 	# 生产效率上限不设硬封顶，只受全局 mp_loop_cap 约束。
 
 	mp_efficiency_cap_release = {
@@ -49,7 +49,7 @@ mp_cat_cap = {
 			clamp_variable = {
 				var = more_production_efficiency_gain_factor
 				min = 0
-				max = 90
+				max = 10
 			}
 		}
 

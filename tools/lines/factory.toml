@@ -266,6 +266,7 @@ name_english = "Production Efficiency Growth"
 name_russian = "Рост эффективности производства"
 country_flag = "mp_tab_factory"
 archetype_equipment = "production_efficiency_gain_in_warehouse"
+picture_name = "mio_efficiency_gain_texticon"
 texture_file = "gfx/interface/efficiency_icon.dds"
 
 [[production_line.equipment]]
@@ -327,11 +328,11 @@ type = "clamp_variable"
 var = "more_production_efficiency_gain_factor"
 max = "mp_loop_cap"
 
-# 引擎在 gain modifier 约 90.5 倍处溢出翻符号，额外硬封顶 90；开关解除
+# 引擎在 gain modifier 约 90.5 倍处溢出翻符号，额外硬封顶 10（+1000%）；开关解除
 [[production_line.effect]]
 type = "clamp_variable"
 var = "more_production_efficiency_gain_factor"
-max = 90
+max = 10
 unless_flag = "mp_efficiency_cap_released"
 
 [[production_line]]
@@ -342,7 +343,8 @@ name_english = "Production Efficiency Cap"
 name_russian = "Предел эффективности производства"
 country_flag = "mp_tab_factory"
 archetype_equipment = "production_efficiency_cap_in_warehouse"
-texture_file = "gfx/interface/efficiency_icon.dds"
+picture_name = "mio_efficiency_cap_texticon"
+texture_file = "gfx/interface/efficiency_cap_icon.dds"
 
 [[production_line.equipment]]
 id = "production_efficiency_cap_in_warehouse_product"

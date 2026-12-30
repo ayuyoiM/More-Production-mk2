@@ -374,7 +374,7 @@ spriteTypes = {
 	}
 
 	SpriteType = {
-		name = "GFX_archetype_production_efficiency_gain"
+		name = "GFX_mio_efficiency_gain_texticon"
 		texturefile = "gfx/interface/efficiency_icon.dds"
 	}
 	SpriteType = {
@@ -395,24 +395,24 @@ spriteTypes = {
 	}
 
 	SpriteType = {
-		name = "GFX_archetype_production_efficiency_cap"
-		texturefile = "gfx/interface/efficiency_icon.dds"
+		name = "GFX_mio_efficiency_cap_texticon"
+		texturefile = "gfx/interface/efficiency_cap_icon.dds"
 	}
 	SpriteType = {
 		name = "GFX_production_efficiency_cap_in_warehouse_product"
-		texturefile = "gfx/interface/efficiency_icon.dds"
+		texturefile = "gfx/interface/efficiency_cap_icon.dds"
 	}
 	SpriteType = {
 		name = "GFX_production_efficiency_cap_in_warehouse_product_medium"
-		texturefile = "gfx/interface/efficiency_icon.dds"
+		texturefile = "gfx/interface/efficiency_cap_icon.dds"
 	}
 	SpriteType = {
 		name = "GFX_production_efficiency_cap_in_warehouse_product_2_medium"
-		texturefile = "gfx/interface/efficiency_icon.dds"
+		texturefile = "gfx/interface/efficiency_cap_icon.dds"
 	}
 	SpriteType = {
 		name = "GFX_production_efficiency_cap_in_warehouse_product_3_medium"
-		texturefile = "gfx/interface/efficiency_icon.dds"
+		texturefile = "gfx/interface/efficiency_cap_icon.dds"
 	}
 
 	SpriteType = {

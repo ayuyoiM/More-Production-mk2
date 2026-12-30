@@ -203,7 +203,7 @@ equipments = {
 
 		is_archetype = yes
 
-		picture = archetype_production_efficiency_gain
+		picture = mio_efficiency_gain_texticon
 		is_buildable = no
 
 		type = infantry
@@ -252,7 +252,7 @@ equipments = {
 
 		is_archetype = yes
 
-		picture = archetype_production_efficiency_cap
+		picture = mio_efficiency_cap_texticon
 		is_buildable = no
 
 		type = infantry
