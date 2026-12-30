@@ -87,13 +87,20 @@
   factory_output_production_2_research_desc: "Разблокирует среднее оборудование для увеличения производительности фабрик."
   factory_output_production_3_research: "Производительность заводов III"
   factory_output_production_3_research_desc: "Разблокирует передовое оборудование для увеличения производительности фабрик."
-  # Эффективность производства
-  production_efficiency_production_research: "Эффективность производства I"
-  production_efficiency_production_research_desc: "Разблокирует базовое оборудование для эффективности производства."
-  production_efficiency_production_2_research: "Эффективность производства II"
-  production_efficiency_production_2_research_desc: "Разблокирует среднее оборудование для эффективности производства."
-  production_efficiency_production_3_research: "Эффективность производства III"
-  production_efficiency_production_3_research_desc: "Разблокирует передовое оборудование для эффективности производства."
+  # Рост эффективности производства
+  production_efficiency_gain_production_research: "Рост эффективности производства I"
+  production_efficiency_gain_production_research_desc: "Разблокирует базовое оборудование для роста эффективности производства."
+  production_efficiency_gain_production_2_research: "Рост эффективности производства II"
+  production_efficiency_gain_production_2_research_desc: "Разблокирует среднее оборудование для роста эффективности производства."
+  production_efficiency_gain_production_3_research: "Рост эффективности производства III"
+  production_efficiency_gain_production_3_research_desc: "Разблокирует передовое оборудование для роста эффективности производства."
+  # Предел эффективности производства
+  production_efficiency_cap_production_research: "Предел эффективности производства I"
+  production_efficiency_cap_production_research_desc: "Разблокирует базовое оборудование для предела эффективности производства."
+  production_efficiency_cap_production_2_research: "Предел эффективности производства II"
+  production_efficiency_cap_production_2_research_desc: "Разблокирует среднее оборудование для предела эффективности производства."
+  production_efficiency_cap_production_3_research: "Предел эффективности производства III"
+  production_efficiency_cap_production_3_research_desc: "Разблокирует передовое оборудование для предела эффективности производства."
   # Скорость строительства
   construction_speed_production_research: "Скорость строительства I"
   construction_speed_production_research_desc: "Разблокирует базовое оборудование для скорости строительства."

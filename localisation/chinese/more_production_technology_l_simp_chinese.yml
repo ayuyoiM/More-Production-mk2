@@ -87,13 +87,20 @@
   factory_output_production_2_research_desc: "解锁中级工厂产出装备。"
   factory_output_production_3_research: "工厂产出 III"
   factory_output_production_3_research_desc: "解锁高级工厂产出装备。"
-  # 生产效率
-  production_efficiency_production_research: "生产效率 I"
-  production_efficiency_production_research_desc: "解锁初级生产效率装备。"
-  production_efficiency_production_2_research: "生产效率 II"
-  production_efficiency_production_2_research_desc: "解锁中级生产效率装备。"
-  production_efficiency_production_3_research: "生产效率 III"
-  production_efficiency_production_3_research_desc: "解锁高级生产效率装备。"
+  # 生产效率增长
+  production_efficiency_gain_production_research: "生产效率增长 I"
+  production_efficiency_gain_production_research_desc: "解锁初级生产效率增长装备。"
+  production_efficiency_gain_production_2_research: "生产效率增长 II"
+  production_efficiency_gain_production_2_research_desc: "解锁中级生产效率增长装备。"
+  production_efficiency_gain_production_3_research: "生产效率增长 III"
+  production_efficiency_gain_production_3_research_desc: "解锁高级生产效率增长装备。"
+  # 生产效率上限
+  production_efficiency_cap_production_research: "生产效率上限 I"
+  production_efficiency_cap_production_research_desc: "解锁初级生产效率上限装备。"
+  production_efficiency_cap_production_2_research: "生产效率上限 II"
+  production_efficiency_cap_production_2_research_desc: "解锁中级生产效率上限装备。"
+  production_efficiency_cap_production_3_research: "生产效率上限 III"
+  production_efficiency_cap_production_3_research_desc: "解锁高级生产效率上限装备。"
   # 建设速度
   construction_speed_production_research: "建设速度 I"
   construction_speed_production_research_desc: "解锁初级建设速度装备。"

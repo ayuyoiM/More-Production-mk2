@@ -56,6 +56,21 @@ on_actions = {
 					modifier = production_dymanic_modifier
 				}
 			}
+
+			# 生产效率增长硬上限兜底：老存档升级或恢复开关后，超 90 就压回 90
+			if = {
+				limit = {
+					NOT = { has_country_flag = mp_efficiency_cap_released }
+					check_variable = {
+						more_production_efficiency_gain_factor > 90
+					}
+				}
+				clamp_variable = {
+					var = more_production_efficiency_gain_factor
+					min = 0
+					max = 90
+				}
+			}
 		}
 	}
 

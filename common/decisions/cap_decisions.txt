@@ -1,5 +1,61 @@
 mp_cat_cap = {
 
+	# ---------- 生产效率增长硬上限开关 ----------
+	# 本体对生产效率增长修正约在 90.5 倍（+9050%）处溢出翻符号，
+	# 结算时额外封顶 90（+9000%）；解除开关后只剩全局 mp_loop_cap 管着。
+	# 生产效率上限不设硬封顶，只受全局 mp_loop_cap 约束。
+
+	mp_efficiency_cap_release = {
+		icon = GFX_decision_generic_decision
+		cost = 0
+		days_reload_time = 0
+		priority = 19
+
+		visible = {
+			NOT = { has_country_flag = mp_efficiency_cap_released }
+		}
+
+		complete_effect = {
+			set_country_flag = mp_efficiency_cap_released
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	mp_efficiency_cap_restore = {
+		icon = GFX_decision_generic_decision
+		cost = 0
+		days_reload_time = 0
+		priority = 4
+
+		visible = {
+			has_country_flag = mp_efficiency_cap_released
+		}
+
+		complete_effect = {
+			clr_country_flag = mp_efficiency_cap_released
+			if = {
+				limit = {
+					check_variable = {
+						mp_loop_cap > 0
+					}
+				}
+				clamp_variable = {
+					var = more_production_efficiency_gain_factor
+					min = 0
+					max = mp_loop_cap
+				}
+			}
+			clamp_variable = {
+				var = more_production_efficiency_gain_factor
+				min = 0
+				max = 90
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 	# ---------- 正反馈上限档位 ----------
 	# mp_loop_cap 是变量上限（100 = +10000%），999999 视作无限制。
 

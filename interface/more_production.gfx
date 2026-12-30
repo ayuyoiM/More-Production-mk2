@@ -374,23 +374,44 @@ spriteTypes = {
 	}
 
 	SpriteType = {
-		name = "GFX_archetype_production_efficiency"
+		name = "GFX_archetype_production_efficiency_gain"
 		texturefile = "gfx/interface/efficiency_icon.dds"
 	}
 	SpriteType = {
-		name = "GFX_production_efficiency_in_warehouse_product"
+		name = "GFX_production_efficiency_gain_in_warehouse_product"
 		texturefile = "gfx/interface/efficiency_icon.dds"
 	}
 	SpriteType = {
-		name = "GFX_production_efficiency_in_warehouse_product_medium"
+		name = "GFX_production_efficiency_gain_in_warehouse_product_medium"
 		texturefile = "gfx/interface/efficiency_icon.dds"
 	}
 	SpriteType = {
-		name = "GFX_production_efficiency_in_warehouse_product_2_medium"
+		name = "GFX_production_efficiency_gain_in_warehouse_product_2_medium"
 		texturefile = "gfx/interface/efficiency_icon.dds"
 	}
 	SpriteType = {
-		name = "GFX_production_efficiency_in_warehouse_product_3_medium"
+		name = "GFX_production_efficiency_gain_in_warehouse_product_3_medium"
+		texturefile = "gfx/interface/efficiency_icon.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_archetype_production_efficiency_cap"
+		texturefile = "gfx/interface/efficiency_icon.dds"
+	}
+	SpriteType = {
+		name = "GFX_production_efficiency_cap_in_warehouse_product"
+		texturefile = "gfx/interface/efficiency_icon.dds"
+	}
+	SpriteType = {
+		name = "GFX_production_efficiency_cap_in_warehouse_product_medium"
+		texturefile = "gfx/interface/efficiency_icon.dds"
+	}
+	SpriteType = {
+		name = "GFX_production_efficiency_cap_in_warehouse_product_2_medium"
+		texturefile = "gfx/interface/efficiency_icon.dds"
+	}
+	SpriteType = {
+		name = "GFX_production_efficiency_cap_in_warehouse_product_3_medium"
 		texturefile = "gfx/interface/efficiency_icon.dds"
 	}
 

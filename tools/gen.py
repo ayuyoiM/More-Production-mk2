@@ -209,21 +209,37 @@ def render_effects(line, tier):
         elif kind == "add_nuclear_bombs":
             out.append(INDENT * 4 + "add_nuclear_bombs = " + temp)
         elif kind == "clamp_variable":
-            # 老存档没有 mp_loop_cap 变量，跳过 clamp，避免把加成清成 0
-            out += [
-                INDENT * 4 + "if = {",
-                INDENT * 5 + "limit = {",
-                INDENT * 6 + "check_variable = {",
-                INDENT * 7 + "mp_loop_cap > 0",
-                INDENT * 6 + "}",
-                INDENT * 5 + "}",
-                INDENT * 5 + "clamp_variable = {",
-                INDENT * 6 + "var = " + effect["var"],
-                INDENT * 6 + "min = 0",
-                INDENT * 6 + "max = " + effect["max"],
-                INDENT * 5 + "}",
-                INDENT * 4 + "}",
-            ]
+            unless = effect.get("unless_flag")
+            if unless:
+                # 带 unless_flag 的硬上限：旗标存在时整段跳过（开关解除）
+                out += [
+                    INDENT * 4 + "if = {",
+                    INDENT * 5 + "limit = {",
+                    INDENT * 6 + "NOT = { has_country_flag = " + unless + " }",
+                    INDENT * 5 + "}",
+                    INDENT * 5 + "clamp_variable = {",
+                    INDENT * 6 + "var = " + effect["var"],
+                    INDENT * 6 + "min = 0",
+                    INDENT * 6 + "max = " + str(effect["max"]),
+                    INDENT * 5 + "}",
+                    INDENT * 4 + "}",
+                ]
+            else:
+                # 老存档没有 mp_loop_cap 变量，跳过 clamp，避免把加成清成 0
+                out += [
+                    INDENT * 4 + "if = {",
+                    INDENT * 5 + "limit = {",
+                    INDENT * 6 + "check_variable = {",
+                    INDENT * 7 + "mp_loop_cap > 0",
+                    INDENT * 6 + "}",
+                    INDENT * 5 + "}",
+                    INDENT * 5 + "clamp_variable = {",
+                    INDENT * 6 + "var = " + effect["var"],
+                    INDENT * 6 + "min = 0",
+                    INDENT * 6 + "max = " + str(effect["max"]),
+                    INDENT * 5 + "}",
+                    INDENT * 4 + "}",
+                ]
         else:
             sys.exit("线 %s 里有不认识的结算类型：%s" % (line["id"], kind))
         out.append("")

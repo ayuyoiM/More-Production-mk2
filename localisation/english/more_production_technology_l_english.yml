@@ -87,13 +87,20 @@
   factory_output_production_2_research_desc: "Unlocks Intermediate Factory Output Equipment."
   factory_output_production_3_research: "Factory Output III"
   factory_output_production_3_research_desc: "Unlocks Advanced Factory Output Equipment."
-  # Production Efficiency
-  production_efficiency_production_research: "Production Efficiency I"
-  production_efficiency_production_research_desc: "Unlocks Basic Production Efficiency Equipment."
-  production_efficiency_production_2_research: "Production Efficiency II"
-  production_efficiency_production_2_research_desc: "Unlocks Intermediate Production Efficiency Equipment."
-  production_efficiency_production_3_research: "Production Efficiency III"
-  production_efficiency_production_3_research_desc: "Unlocks Advanced Production Efficiency Equipment."
+  # Production Efficiency Growth
+  production_efficiency_gain_production_research: "Production Efficiency Growth I"
+  production_efficiency_gain_production_research_desc: "Unlocks Basic Production Efficiency Growth Equipment."
+  production_efficiency_gain_production_2_research: "Production Efficiency Growth II"
+  production_efficiency_gain_production_2_research_desc: "Unlocks Intermediate Production Efficiency Growth Equipment."
+  production_efficiency_gain_production_3_research: "Production Efficiency Growth III"
+  production_efficiency_gain_production_3_research_desc: "Unlocks Advanced Production Efficiency Growth Equipment."
+  # Production Efficiency Cap
+  production_efficiency_cap_production_research: "Production Efficiency Cap I"
+  production_efficiency_cap_production_research_desc: "Unlocks Basic Production Efficiency Cap Equipment."
+  production_efficiency_cap_production_2_research: "Production Efficiency Cap II"
+  production_efficiency_cap_production_2_research_desc: "Unlocks Intermediate Production Efficiency Cap Equipment."
+  production_efficiency_cap_production_3_research: "Production Efficiency Cap III"
+  production_efficiency_cap_production_3_research_desc: "Unlocks Advanced Production Efficiency Cap Equipment."
   # Construction Speed
   construction_speed_production_research: "Construction Speed I"
   construction_speed_production_research_desc: "Unlocks Basic Construction Speed Equipment."

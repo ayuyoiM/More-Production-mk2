@@ -87,13 +87,20 @@
   factory_output_in_warehouse_product_2_desc: "More efficient factory output equipment!"
   factory_output_in_warehouse_product_3: "Factory Output III"
   factory_output_in_warehouse_product_3_desc: "The most efficient factory output equipment!"
-  # Production Efficiency
-  production_efficiency_in_warehouse_product: "Production Efficiency I"
-  production_efficiency_in_warehouse_product_desc: "Basic production efficiency equipment!"
-  production_efficiency_in_warehouse_product_2: "Production Efficiency II"
-  production_efficiency_in_warehouse_product_2_desc: "More efficient production efficiency equipment!"
-  production_efficiency_in_warehouse_product_3: "Production Efficiency III"
-  production_efficiency_in_warehouse_product_3_desc: "The most efficient production efficiency equipment!"
+  # Production Efficiency Growth
+  production_efficiency_gain_in_warehouse_product: "Production Efficiency Growth I"
+  production_efficiency_gain_in_warehouse_product_desc: "Basic production efficiency growth equipment!"
+  production_efficiency_gain_in_warehouse_product_2: "Production Efficiency Growth II"
+  production_efficiency_gain_in_warehouse_product_2_desc: "More efficient production efficiency growth equipment!"
+  production_efficiency_gain_in_warehouse_product_3: "Production Efficiency Growth III"
+  production_efficiency_gain_in_warehouse_product_3_desc: "The most efficient production efficiency growth equipment!"
+  # Production Efficiency Cap
+  production_efficiency_cap_in_warehouse_product: "Production Efficiency Cap I"
+  production_efficiency_cap_in_warehouse_product_desc: "Basic production efficiency cap equipment!"
+  production_efficiency_cap_in_warehouse_product_2: "Production Efficiency Cap II"
+  production_efficiency_cap_in_warehouse_product_2_desc: "More efficient production efficiency cap equipment!"
+  production_efficiency_cap_in_warehouse_product_3: "Production Efficiency Cap III"
+  production_efficiency_cap_in_warehouse_product_3_desc: "The most efficient production efficiency cap equipment!"
   # Construction Speed
   construction_speed_in_warehouse_product: "Construction Speed I"
   construction_speed_in_warehouse_product_desc: "Build things faster!"

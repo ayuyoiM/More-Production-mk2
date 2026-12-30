@@ -259,59 +259,59 @@ var = "more_production_industrial_capacity_dockyard"
 max = "mp_loop_cap"
 
 [[production_line]]
-id = "production_efficiency"
+id = "production_efficiency_gain"
 group = "factory"
-name_chinese = "生产效率"
-name_english = "Production Efficiency"
-name_russian = "Эффективность производства"
+name_chinese = "生产效率增长"
+name_english = "Production Efficiency Growth"
+name_russian = "Рост эффективности производства"
 country_flag = "mp_tab_factory"
-archetype_equipment = "production_efficiency_in_warehouse"
+archetype_equipment = "production_efficiency_gain_in_warehouse"
 texture_file = "gfx/interface/efficiency_icon.dds"
 
 [[production_line.equipment]]
-id = "production_efficiency_in_warehouse_product"
+id = "production_efficiency_gain_in_warehouse_product"
 year = 1936
 build_cost = 1000
-description_chinese = "初级生产效率装备！"
-description_english = "Basic production efficiency equipment!"
-description_russian = "Базовое оборудование для эффективности производства!"
+description_chinese = "初级生产效率增长装备！"
+description_english = "Basic production efficiency growth equipment!"
+description_russian = "Базовое оборудование для роста эффективности производства!"
 
 [[production_line.equipment]]
-id = "production_efficiency_in_warehouse_product_2"
+id = "production_efficiency_gain_in_warehouse_product_2"
 year = 1938
 build_cost = 500
-description_chinese = "更高效的生产效率装备！"
-description_english = "More efficient production efficiency equipment!"
-description_russian = "Более эффективное оборудование для эффективности производства!"
+description_chinese = "更高效的生产效率增长装备！"
+description_english = "More efficient production efficiency growth equipment!"
+description_russian = "Более эффективное оборудование для роста эффективности производства!"
 
 [[production_line.equipment]]
-id = "production_efficiency_in_warehouse_product_3"
+id = "production_efficiency_gain_in_warehouse_product_3"
 year = 1941
 build_cost = 100
-description_chinese = "最有效率的生产效率装备！"
-description_english = "The most efficient production efficiency equipment!"
-description_russian = "Наиболее эффективное оборудование для эффективности производства!"
+description_chinese = "最有效率的生产效率增长装备！"
+description_english = "The most efficient production efficiency growth equipment!"
+description_russian = "Наиболее эффективное оборудование для роста эффективности производства!"
 
 [production_line.technology]
 identifiers = [
-  "production_efficiency_production_research",
-  "production_efficiency_production_2_research",
-  "production_efficiency_production_3_research",
+  "production_efficiency_gain_production_research",
+  "production_efficiency_gain_production_2_research",
+  "production_efficiency_gain_production_3_research",
 ]
 descriptions_chinese = [
-  "解锁初级生产效率装备。",
-  "解锁中级生产效率装备。",
-  "解锁高级生产效率装备。",
+  "解锁初级生产效率增长装备。",
+  "解锁中级生产效率增长装备。",
+  "解锁高级生产效率增长装备。",
 ]
 descriptions_english = [
-  "Unlocks Basic Production Efficiency Equipment.",
-  "Unlocks Intermediate Production Efficiency Equipment.",
-  "Unlocks Advanced Production Efficiency Equipment.",
+  "Unlocks Basic Production Efficiency Growth Equipment.",
+  "Unlocks Intermediate Production Efficiency Growth Equipment.",
+  "Unlocks Advanced Production Efficiency Growth Equipment.",
 ]
 descriptions_russian = [
-  "Разблокирует базовое оборудование для эффективности производства.",
-  "Разблокирует среднее оборудование для эффективности производства.",
-  "Разблокирует передовое оборудование для эффективности производства.",
+  "Разблокирует базовое оборудование для роста эффективности производства.",
+  "Разблокирует среднее оборудование для роста эффективности производства.",
+  "Разблокирует передовое оборудование для роста эффективности производства.",
 ]
 
 [[production_line.effect]]
@@ -323,13 +323,80 @@ type = "add_to_variable"
 target = "more_production_efficiency_gain_factor"
 
 [[production_line.effect]]
-type = "add_to_variable"
-target = "more_production_efficiency_cap_factor"
-
-[[production_line.effect]]
 type = "clamp_variable"
 var = "more_production_efficiency_gain_factor"
 max = "mp_loop_cap"
+
+# 引擎在 gain modifier 约 90.5 倍处溢出翻符号，额外硬封顶 90；开关解除
+[[production_line.effect]]
+type = "clamp_variable"
+var = "more_production_efficiency_gain_factor"
+max = 90
+unless_flag = "mp_efficiency_cap_released"
+
+[[production_line]]
+id = "production_efficiency_cap"
+group = "factory"
+name_chinese = "生产效率上限"
+name_english = "Production Efficiency Cap"
+name_russian = "Предел эффективности производства"
+country_flag = "mp_tab_factory"
+archetype_equipment = "production_efficiency_cap_in_warehouse"
+texture_file = "gfx/interface/efficiency_icon.dds"
+
+[[production_line.equipment]]
+id = "production_efficiency_cap_in_warehouse_product"
+year = 1936
+build_cost = 1000
+description_chinese = "初级生产效率上限装备！"
+description_english = "Basic production efficiency cap equipment!"
+description_russian = "Базовое оборудование для предела эффективности производства!"
+
+[[production_line.equipment]]
+id = "production_efficiency_cap_in_warehouse_product_2"
+year = 1938
+build_cost = 500
+description_chinese = "更高效的生产效率上限装备！"
+description_english = "More efficient production efficiency cap equipment!"
+description_russian = "Более эффективное оборудование для предела эффективности производства!"
+
+[[production_line.equipment]]
+id = "production_efficiency_cap_in_warehouse_product_3"
+year = 1941
+build_cost = 100
+description_chinese = "最有效率的生产效率上限装备！"
+description_english = "The most efficient production efficiency cap equipment!"
+description_russian = "Наиболее эффективное оборудование для предела эффективности производства!"
+
+[production_line.technology]
+identifiers = [
+  "production_efficiency_cap_production_research",
+  "production_efficiency_cap_production_2_research",
+  "production_efficiency_cap_production_3_research",
+]
+descriptions_chinese = [
+  "解锁初级生产效率上限装备。",
+  "解锁中级生产效率上限装备。",
+  "解锁高级生产效率上限装备。",
+]
+descriptions_english = [
+  "Unlocks Basic Production Efficiency Cap Equipment.",
+  "Unlocks Intermediate Production Efficiency Cap Equipment.",
+  "Unlocks Advanced Production Efficiency Cap Equipment.",
+]
+descriptions_russian = [
+  "Разблокирует базовое оборудование для предела эффективности производства.",
+  "Разблокирует среднее оборудование для предела эффективности производства.",
+  "Разблокирует передовое оборудование для предела эффективности производства.",
+]
+
+[[production_line.effect]]
+type = "divide_variable"
+by = 100
+
+[[production_line.effect]]
+type = "add_to_variable"
+target = "more_production_efficiency_cap_factor"
 
 [[production_line.effect]]
 type = "clamp_variable"

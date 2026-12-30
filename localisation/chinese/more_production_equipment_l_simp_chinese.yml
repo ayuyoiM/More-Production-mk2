@@ -87,13 +87,20 @@
   factory_output_in_warehouse_product_2_desc: "更高效的工厂产出装备！"
   factory_output_in_warehouse_product_3: "工厂产出 III"
   factory_output_in_warehouse_product_3_desc: "最有效率的工厂产出装备！"
-  # 生产效率
-  production_efficiency_in_warehouse_product: "生产效率 I"
-  production_efficiency_in_warehouse_product_desc: "初级生产效率装备！"
-  production_efficiency_in_warehouse_product_2: "生产效率 II"
-  production_efficiency_in_warehouse_product_2_desc: "更高效的生产效率装备！"
-  production_efficiency_in_warehouse_product_3: "生产效率 III"
-  production_efficiency_in_warehouse_product_3_desc: "最有效率的生产效率装备！"
+  # 生产效率增长
+  production_efficiency_gain_in_warehouse_product: "生产效率增长 I"
+  production_efficiency_gain_in_warehouse_product_desc: "初级生产效率增长装备！"
+  production_efficiency_gain_in_warehouse_product_2: "生产效率增长 II"
+  production_efficiency_gain_in_warehouse_product_2_desc: "更高效的生产效率增长装备！"
+  production_efficiency_gain_in_warehouse_product_3: "生产效率增长 III"
+  production_efficiency_gain_in_warehouse_product_3_desc: "最有效率的生产效率增长装备！"
+  # 生产效率上限
+  production_efficiency_cap_in_warehouse_product: "生产效率上限 I"
+  production_efficiency_cap_in_warehouse_product_desc: "初级生产效率上限装备！"
+  production_efficiency_cap_in_warehouse_product_2: "生产效率上限 II"
+  production_efficiency_cap_in_warehouse_product_2_desc: "更高效的生产效率上限装备！"
+  production_efficiency_cap_in_warehouse_product_3: "生产效率上限 III"
+  production_efficiency_cap_in_warehouse_product_3_desc: "最有效率的生产效率上限装备！"
   # 建设速度
   construction_speed_in_warehouse_product: "建设速度 I"
   construction_speed_in_warehouse_product_desc: "让建筑造得快点！"

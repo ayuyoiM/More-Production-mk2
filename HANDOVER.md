@@ -151,7 +151,10 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
     核弹是国家计数，结算用 `add_nuclear_bombs`，不是 `add_equipment_to_stockpile`。正常模式门槛 `is_special_project_completed = sp:sp_nuclear_bomb`；作弊模式豁免并在第一档研究决策直接 `complete_special_project` 全部核相关特殊项目（`sp_nuclear_reactor`、`sp_commercial_nuclear_reactor`、`sp_nuclear_engines`、`sp_nuclear_bomb`、`sp_thermo_nuclear_bomb`、`sp_nuclear_warheads`），并给 `nukes`、`atomic_research`、`experimental_rockets`、`advanced_large_airframe` 科技。本机有 BBA，战略轰炸机走设计器科技树（`iw_large_airframe` 是战间期大型机身），旧 `strategic_bomber1` 不生效。核突袭要 10 架战略轰炸机，作弊模式只给科技，飞机还得自己去设计。
 
 13. **资源线的结算脚本是手写的**
-    `tools/lines/resource.toml` 标了 `actions = "manual"`，`common/on_actions/resource_on_actions.txt` 不归生成器管，改资源结算直接改这个文件，别去 toml 里找；`gen.py --check` 也不比对它。当前逻辑：两档 10:1（库存 ≥ 500 扣 500 给 50，≥ 50 扣 50 给 5）、软上限 1000、每个块用国家变量固定一个目标州，按基础设施 5→0 选，州到 996 或被占才换。
+    `tools/lines/resource.toml` 标了 `actions = "manual"`，`common/on_actions/resource_on_actions.txt` 不归生成器管，改资源结算直接改这个文件，别去 toml 里找；`gen.py --check` 也不比对它。当前逻辑：三档 10:1（库存 ≥ 10000 扣 10000 给 1000，≥ 500 扣 500 给 50，≥ 50 扣 50 给 5）、软上限 10000、每个块用国家变量固定一个目标州，按基础设施 5→0 选，州到 9996 或被占才换。大额档要求州资源 < 9001、中额 < 9951、小额 < 9996，保证加完不超 10000。
+
+14. **生产效率增长约 90.5 倍溢出**
+    `production_factory_efficiency_gain_factor` 加到约 9050%（变量 90.5）会翻成负增长，继续加会绕回正数但数值已经错乱，工坊简介里写的 +10000% 归零就是它。生产效率线已拆成 `production_efficiency_gain` 和 `production_efficiency_cap` 两条：增长线在 `mp_loop_cap` 之外再硬封顶 90，解除开关是 `mp_efficiency_cap_released` 旗标，恢复决议立即 clamp 到全局档位和 90，`misc_on_actions` 的 `on_daily` 每日兜底老存档；上限线只受 `mp_loop_cap` 约束，没有 90 硬封顶。`gen.py` 的 `clamp_variable` 支持固定数字 `max` 和 `unless_flag`。
 
 ## 七、当前状态
 
@@ -169,21 +172,22 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 - 学说精通度改为决议投入（`doctrine_mastery_invest_100/1000/10000`），三语言本地化已补
 - 三个历史决策缺的本地化键已补齐
 - 学说 / 军工组织 / 情报破译三条线成本改为 30 / 15 / 5，情报结算除 100
-- 工厂线新增生产效率生产项（成本 1000 / 500 / 100，结算除 100，喂 `production_factory_efficiency_gain_factor` 和 `production_factory_max_efficiency_factor`）
+- 工厂线新增生产效率生产项，后拆成两条：`production_efficiency_gain`（喂 `production_factory_efficiency_gain_factor`）和 `production_efficiency_cap`（喂 `production_factory_max_efficiency_factor`），成本 1000 / 500 / 100，结算除 100，仍挂工厂组总研究决策和 `mp_tab_factory` 开关
 - 工厂线新增建设速度（喂 `production_speed_buildings_factor`）
 - 核弹制造生产线已恢复，改为每周结算直接加核弹库存（`add_nuclear_bombs`），每件换 1 枚；同组另有核弹生产效率线，结算加 `more_production_nuclear_production_factor`（映射原版 `nuclear_production_factor`，每点 2555 天多产 1 枚核弹）。正常模式需先完成原版 `sp_nuclear_bomb` 特殊项目，作弊模式跳过门槛并在第一档研究决策直接完成全部核相关特殊项目（`sp_nuclear_reactor`、`sp_commercial_nuclear_reactor`、`sp_nuclear_engines`、`sp_nuclear_bomb`、`sp_thermo_nuclear_bomb`、`sp_nuclear_warheads`），并给 `nukes`、`atomic_research`、`experimental_rockets`、`advanced_large_airframe` 科技；效率线第一档研究决策前置核弹制造线科技 `nuclear_bomb_production_research`，`production_dymanic_modifier` 在模式选择（作弊/正常两处）挂载，不再挂在工厂线研究决策里；debug 下核弹线判定与作弊模式一致（visible/available 放行、第一档给套件、免科研点、一键解锁也放行）
 - 装备 / 科技 / 每周结算 / 图标 / 装备名与科技名改由 `tools/gen.py` 从 `tools/lines/*.toml` 生成
 - `tools/check.py` 静态校验：括号、逗号、重名精灵、多帧贴图、本地化键覆盖、变量初始化
 - `tools/format_txt.py` 统一 txt 缩进为 tab
 - 上限四档 + 十档微调步长（`mp_loop_cap`，入口是独立的「调整数值」分类 `mp_cat_cap`）：无限制 / 100（+10000%）/ 10（+1000%）/ 1（+100%），默认 10；步长 ±10000% / ±1000% / ±100% / ±10% / ±1%，变量增量依次 100 / 10 / 1 / 0.1 / 0.01，下限 0.01。覆盖模组里全部百分比加成：工厂产出、生产效率、建设速度、情报网增益、破译能力、研究速度、特殊项目速度；特工槽位单独封 +10。科研点、军工组织规模储备这类点数不封，游戏原生资源也不封
+- 生产效率增长另有 90（+9000%）硬封顶，由旗标 `mp_efficiency_cap_released` 控制：默认封顶，解除/恢复决议在 `mp_cat_cap`，解除后只受 `mp_loop_cap` 约束；恢复决议立即 clamp 到全局档位和 90，`misc_on_actions` 的 `on_daily` 每日兜底。生产效率上限不设硬封顶
 - 资源线七条的第一档补上 0.5 资源消耗
 - 军事总开关不再误开占领线；一键解锁全部改为一次性
 - 28 条启用/停用决议补三语 `desc`，说明各自产出和结算方式
-- 资源线结算重做：两档 10:1、软上限 1000、按基础设施 5→0 固定目标州（到 996 或被占才换）
+- 资源线结算重做：三档 10:1（10000→1000 / 500→50 / 50→5）、软上限 10000、按基础设施 5→0 固定目标州（到 9996 或被占才换）
 - 修复紧张度减少线方向、稳定度/战争支持度/意识形态支持率除数（1→100）、模式选择分类可见性与一键解锁重置、作弊科研/特殊项目速度 +1→+10
 - 中文「设备」统一为「装备」
 
 未做：
 - `mod_summary.md` 已过时，内容被本文档取代，可以删
 - 生产线管理分类的描述没做出来：普通分类不支持 `desc`，动态分类要按国家写 `custom_icon`，做不出通用描述
-- 有 13 条线整条三档都不配 `resources`（agency 一条、autonomy 两条、factory 六条、核弹线一条、核弹生产效率一条），生产不消耗资源，暂时不补
+- 有 14 条线整条三档都不配 `resources`（agency 一条、autonomy 两条、factory 七条、核弹线一条、核弹生产效率一条），生产不消耗资源，暂时不补

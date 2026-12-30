@@ -87,13 +87,20 @@
   factory_output_in_warehouse_product_2_desc: "Более эффективное оборудование для производительности заводов!"
   factory_output_in_warehouse_product_3: "Производительность заводов III"
   factory_output_in_warehouse_product_3_desc: "Наиболее эффективное оборудование для производительности заводов!"
-  # Эффективность производства
-  production_efficiency_in_warehouse_product: "Эффективность производства I"
-  production_efficiency_in_warehouse_product_desc: "Базовое оборудование для эффективности производства!"
-  production_efficiency_in_warehouse_product_2: "Эффективность производства II"
-  production_efficiency_in_warehouse_product_2_desc: "Более эффективное оборудование для эффективности производства!"
-  production_efficiency_in_warehouse_product_3: "Эффективность производства III"
-  production_efficiency_in_warehouse_product_3_desc: "Наиболее эффективное оборудование для эффективности производства!"
+  # Рост эффективности производства
+  production_efficiency_gain_in_warehouse_product: "Рост эффективности производства I"
+  production_efficiency_gain_in_warehouse_product_desc: "Базовое оборудование для роста эффективности производства!"
+  production_efficiency_gain_in_warehouse_product_2: "Рост эффективности производства II"
+  production_efficiency_gain_in_warehouse_product_2_desc: "Более эффективное оборудование для роста эффективности производства!"
+  production_efficiency_gain_in_warehouse_product_3: "Рост эффективности производства III"
+  production_efficiency_gain_in_warehouse_product_3_desc: "Наиболее эффективное оборудование для роста эффективности производства!"
+  # Предел эффективности производства
+  production_efficiency_cap_in_warehouse_product: "Предел эффективности производства I"
+  production_efficiency_cap_in_warehouse_product_desc: "Базовое оборудование для предела эффективности производства!"
+  production_efficiency_cap_in_warehouse_product_2: "Предел эффективности производства II"
+  production_efficiency_cap_in_warehouse_product_2_desc: "Более эффективное оборудование для предела эффективности производства!"
+  production_efficiency_cap_in_warehouse_product_3: "Предел эффективности производства III"
+  production_efficiency_cap_in_warehouse_product_3_desc: "Наиболее эффективное оборудование для предела эффективности производства!"
   # Скорость строительства
   construction_speed_in_warehouse_product: "Скорость строительства I"
   construction_speed_in_warehouse_product_desc: "Стройте быстрее!"

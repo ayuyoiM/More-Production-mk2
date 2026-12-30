@@ -1,4 +1,4 @@
-[h1]Military Factory Makes - MK II[/h1]
+[h1]Factory Makes Everything - MK II[/h1]
 Based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3378477376]"Military Factory Makes EVERYTHING!" by "我个菜荀子"[/url]
 
 This project is maintained using LLMs.
