@@ -5,22 +5,16 @@
 不写盘，纯字符串比对。
 用法： python tools/test_gen.py
 """
-import importlib.util
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
 
-
-def load_generator():
-    spec = importlib.util.spec_from_file_location("gen", ROOT / "tools" / "gen.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+import gen
 
 
 def main():
-    gen = load_generator()
     lines = [line for line in gen.load_lines() if line["id"] == "factory_output"]
     assert lines, "配置里找不到 factory_output"
 

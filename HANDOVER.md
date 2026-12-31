@@ -38,9 +38,6 @@ tools/
   check.py                                    静态校验，改完必跑
   gen.py                                      生成器
   test_gen.py                                 生成器自检
-  import_lines.py                             从现有 txt 反推配置，迁移用
-  compare_gen.py                              比对生成结果和现有文件的结构
-  format_txt.py                               缩进统一成 tab
   lines/<组>.toml                             生产线配置（要手改的就这里）
 descriptor.mod
 readme.txt

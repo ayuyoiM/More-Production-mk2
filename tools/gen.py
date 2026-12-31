@@ -10,7 +10,6 @@
 配置改动请改 tools/lines/*.toml，不要手改生成出来的文件。
 """
 import argparse
-import re
 import sys
 import tomllib
 from pathlib import Path
@@ -19,13 +18,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "tools" / "lines"
 
 INDENT = "\t"
-SPRITE_BEGIN = "\t# 生成区开始"
-SPRITE_END = "\t# 生成区结束"
 
 
-def load_lines(config_dir=None):
+def load_lines():
     lines = []
-    for path in sorted((config_dir or CONFIG_DIR).glob("*.toml")):
+    for path in sorted(CONFIG_DIR.glob("*.toml")):
         with path.open("rb") as f:
             data = tomllib.load(f)
         for entry in data.get("production_line", []):
@@ -190,7 +187,7 @@ def render_effects(line, tier):
             ]
         elif kind in ("add_manpower", "add_political_power", "add_stability", "add_war_support",
                       "add_threat", "army_experience", "navy_experience", "air_experience",
-                      "add_command_power"):
+                      "add_command_power", "add_nuclear_bombs"):
             out.append(INDENT * 4 + kind + " = " + temp)
         elif kind == "add_resource":
             out += [
@@ -206,40 +203,29 @@ def render_effects(line, tier):
                 INDENT * 5 + "amount = " + temp,
                 INDENT * 4 + "}",
             ]
-        elif kind == "add_nuclear_bombs":
-            out.append(INDENT * 4 + "add_nuclear_bombs = " + temp)
         elif kind == "clamp_variable":
             unless = effect.get("unless_flag")
+            out.append(INDENT * 4 + "if = {")
+            out.append(INDENT * 5 + "limit = {")
             if unless:
                 # 带 unless_flag 的硬上限：旗标存在时整段跳过（开关解除）
-                out += [
-                    INDENT * 4 + "if = {",
-                    INDENT * 5 + "limit = {",
-                    INDENT * 6 + "NOT = { has_country_flag = " + unless + " }",
-                    INDENT * 5 + "}",
-                    INDENT * 5 + "clamp_variable = {",
-                    INDENT * 6 + "var = " + effect["var"],
-                    INDENT * 6 + "min = 0",
-                    INDENT * 6 + "max = " + str(effect["max"]),
-                    INDENT * 5 + "}",
-                    INDENT * 4 + "}",
-                ]
+                out.append(INDENT * 6 + "NOT = { has_country_flag = " + unless + " }")
             else:
                 # 老存档没有 mp_loop_cap 变量，跳过 clamp，避免把加成清成 0
                 out += [
-                    INDENT * 4 + "if = {",
-                    INDENT * 5 + "limit = {",
                     INDENT * 6 + "check_variable = {",
                     INDENT * 7 + "mp_loop_cap > 0",
                     INDENT * 6 + "}",
-                    INDENT * 5 + "}",
-                    INDENT * 5 + "clamp_variable = {",
-                    INDENT * 6 + "var = " + effect["var"],
-                    INDENT * 6 + "min = 0",
-                    INDENT * 6 + "max = " + str(effect["max"]),
-                    INDENT * 5 + "}",
-                    INDENT * 4 + "}",
                 ]
+            out += [
+                INDENT * 5 + "}",
+                INDENT * 5 + "clamp_variable = {",
+                INDENT * 6 + "var = " + effect["var"],
+                INDENT * 6 + "min = 0",
+                INDENT * 6 + "max = " + str(effect["max"]),
+                INDENT * 5 + "}",
+                INDENT * 4 + "}",
+            ]
         else:
             sys.exit("线 %s 里有不认识的结算类型：%s" % (line["id"], kind))
         out.append("")
@@ -361,15 +347,6 @@ def build_outputs(lines):
     return files, groups
 
 
-def generated_sprite_names(lines):
-    names = set()
-    for line in lines:
-        names.add(picture_name(line))
-        base = product_ids(line)[0]
-        names.update([base, base + "_medium", base + "_2_medium", base + "_3_medium"])
-    return {"GFX_" + n for n in names}
-
-
 def remove_generated_block(text):
     """删掉上次生成的整段（含标记），避免重复叠加。"""
     lines = text.splitlines()
@@ -387,44 +364,15 @@ def remove_generated_block(text):
     return "\n".join(kept)
 
 
-def strip_sprites(text, names):
-    """删掉这些名字的 SpriteType 块，其余原样保留。"""
-    lines = text.splitlines()
-    kept = []
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if line.strip().startswith("SpriteType"):
-            depth = line.count("{") - line.count("}")
-            j = i
-            while depth > 0 and j + 1 < len(lines):
-                j += 1
-                depth += lines[j].count("{") - lines[j].count("}")
-            block = lines[i:j + 1]
-            m = re.search(r'name\s*=\s*"(GFX_[A-Za-z0-9_.\-]+)"', "\n".join(block))
-            if m and m.group(1) in names:
-                i = j + 1
-                continue
-            kept.extend(block)
-            i = j + 1
-            continue
-        kept.append(line)
-        i += 1
-    return "\n".join(kept)
-
-
 def write_repo(files, lines):
     for rel, content in files.items():
         path = ROOT / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        if rel.endswith(".yml"):
-            path.write_text(content, encoding="utf-8-sig", newline="\r\n")
-        else:
-            path.write_text(content, encoding="utf-8", newline="\r\n")
+        encoding = "utf-8-sig" if rel.endswith(".yml") else "utf-8"
+        path.write_text(content, encoding=encoding, newline="\r\n")
 
     gfx_path = ROOT / "interface" / "more_production.gfx"
     text = remove_generated_block(gfx_path.read_text(encoding="utf-8-sig"))
-    text = strip_sprites(text, generated_sprite_names(lines))
     body = ["\t# GENERATED BEGIN"] + render_sprites(lines).rstrip("\n").splitlines() + ["\t# GENERATED END"]
     parts = text.splitlines()
     idx = max(i for i, l in enumerate(parts) if l.strip() == "}")
@@ -444,10 +392,9 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--only")
     parser.add_argument("--out")
-    parser.add_argument("--config-dir")
     args = parser.parse_args()
 
-    lines = load_lines(Path(args.config_dir) if args.config_dir else None)
+    lines = load_lines()
     if args.only:
         lines = [l for l in lines if l["id"] == args.only]
         if not lines:
