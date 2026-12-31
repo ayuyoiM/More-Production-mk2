@@ -20,12 +20,13 @@
 ```
 common/
   decisions/
-    categories/more_production_category.txt   7 个 category 定义
+    categories/more_production_category.txt   7 个 mp_cat_* 分类定义
+    categories/flag_decsion_category.txt      模式选择分类 flag_decision 定义
     flag_decision.txt                          模式选择（作弊/正常）
     production_lines.txt                       生产线管理：三个大类的启用/停用总开关 + 占领自动化
-    cap_decisions.txt                          调整数值：正反馈上限四档 + 十档微调步长
+    cap_decisions.txt                          调整数值：生产效率增长封顶开关 + 正反馈上限四档 + 十档微调步长
     <类别>_production_decisions.txt            16 个，各类研究决策 + 细类开关
-    debug_production_decisions.txt             调试：一键解锁（仅 -debug）
+    debug_production_decisions.txt             生产线管理下的调试项：一键解锁（调试或作弊模式显示）+ 一键关闭
   units/equipment/<类别>_equipment.txt         16 个，虚拟装备定义
   technologies/<类别>_tech.txt                 16 个，解锁装备的科技
   on_actions/<类别>_on_actions.txt             16 个，定期转换逻辑
@@ -132,8 +133,8 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 7. **`descriptor.mod` 和 `.mod` 是两份**
    工作区里的 `descriptor.mod` 改了，`Documents\...\mod\More_Production_coal.mod` 不会跟着变。后者决定启动器显示的版本和过时警告。
 
-8. **科研点 / 占领两条线没有开关**
-   这两类的装备常驻生产界面，不检查 flag。加新细类时别照抄这两类的写法。
+8. **科研点线没有开关**
+   科研点的装备常驻生产界面，不检查 flag。占领线不在此列：顺从度、抵抗度、核心化三条共用一个 `mp_tab_occupation` 开关，装备检查该 flag。加新细类时别照抄科研点的写法。
 
 9. **`add_mastery` 不加 filter 会灌所有活跃 track**
    文档：不给 `folder` / `grand_doctrine` / `sub_doctrine` / `track` 等 filter 时，mastery 加到所有已激活的 track。它也只对已激活的 track 生效，没选大战略时点了白扣池子，所以三条投入决议的 `available` 里加了 `has_any_grand_doctrine` 门槛。`doctrine_mastery_pool` 在模式选择决策里初始化为 0。
@@ -157,14 +158,14 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 
 已完成：
 - 生产项按民生 / 军事 / 科研 / 外交政治四大类拆分
-- 每个大类内部有细类生产线开关
+- 多数大类内部有细类生产线开关（科研点线没有开关，占领三条共用一个）
 - 生产线管理里的大类总开关（先启用后停用，分段排列）
-- 六个分类 priority 设为 -1 ~ -6，排在所有原版决议分类（最低 0）之后
+- 七个分类 priority 设为 -1 ~ -7，排在所有原版决议分类（最低 0）之后
 - 占领设备自动化决策在生产线管理（mp_cat_lines）里
-- 调试分类一键解锁全部（`activate_decision` 逐个激活研究决策）
+- 生产线管理分类里的调试项：一键解锁（调试或作弊模式显示，`activate_decision` 逐个激活研究决策，只解锁科技不启用生产线）与一键关闭（所有模式显示）
 - 三语言本地化
 - 三条新生产线：情报破译、军工组织、学说
-- 全部决策与科技图标补齐，六个分类各配独立图标
+- 全部决策与科技图标补齐，七个分类各配独立图标
 - 占领设备决策搬到外交政治分类
 - 学说精通度改为决议投入（`doctrine_mastery_invest_100/1000/10000`），三语言本地化已补
 - 三个历史决策缺的本地化键已补齐
@@ -174,17 +175,17 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 - 核弹制造生产线已恢复，改为每周结算直接加核弹库存（`add_nuclear_bombs`），每件换 1 枚；同组另有核弹生产效率线，结算加 `more_production_nuclear_production_factor`（映射原版 `nuclear_production_factor`，每点 2555 天多产 1 枚核弹）。正常模式需先完成原版 `sp_nuclear_bomb` 特殊项目，作弊模式跳过门槛并在第一档研究决策直接完成全部核相关特殊项目（`sp_nuclear_reactor`、`sp_commercial_nuclear_reactor`、`sp_nuclear_engines`、`sp_nuclear_bomb`、`sp_thermo_nuclear_bomb`、`sp_nuclear_warheads`），并给 `nukes`、`atomic_research`、`experimental_rockets`、`advanced_large_airframe` 科技；效率线第一档研究决策前置核弹制造线科技 `nuclear_bomb_production_research`，`production_dymanic_modifier` 在模式选择（作弊/正常两处）挂载，不再挂在工厂线研究决策里；debug 下核弹线判定与作弊模式一致（visible/available 放行、第一档给套件、免科研点、一键解锁也放行）
 - 装备 / 科技 / 每周结算 / 图标 / 装备名与科技名改由 `tools/gen.py` 从 `tools/lines/*.toml` 生成
 - `tools/check.py` 静态校验：括号、逗号、重名精灵、多帧贴图、本地化键覆盖、变量初始化
-- `tools/format_txt.py` 统一 txt 缩进为 tab
-- 上限四档 + 十档微调步长（`mp_loop_cap`，入口是独立的「调整数值」分类 `mp_cat_cap`）：无限制 / 100（+10000%）/ 10（+1000%）/ 1（+100%），默认 10；步长 ±10000% / ±1000% / ±100% / ±10% / ±1%，变量增量依次 100 / 10 / 1 / 0.1 / 0.01，下限 0.01。覆盖模组里全部百分比加成：工厂产出、生产效率、建设速度、情报网增益、破译能力、研究速度、特殊项目速度；特工槽位单独封 +10。科研点、军工组织规模储备这类点数不封，游戏原生资源也不封
+- txt 缩进统一为 tab（一次性脚本已删）
+- 上限四档 + 十档微调步长（`mp_loop_cap`，入口是独立的「调整数值」分类 `mp_cat_cap`）：无限制 / 100（+10000%）/ 10（+1000%）/ 1（+100%），默认 10；步长 ±10000% / ±1000% / ±100% / ±10% / ±1%，变量增量依次 100 / 10 / 1 / 0.1 / 0.01，下限 0.01。覆盖的百分比加成：工厂产出、生产效率、建设速度、情报网增益、破译能力、研究速度、特殊项目速度；特工槽位单独封 +10。核弹生产效率（`more_production_nuclear_production_factor`）不封，科研点、军工组织规模储备这类点数不封，游戏原生资源也不封
 - 生产效率增长另有 1（+100%）硬封顶，由旗标 `mp_efficiency_cap_released` 控制：默认封顶，解除/恢复决议在 `mp_cat_cap`，解除后只受 `mp_loop_cap` 约束；恢复决议立即 clamp 到全局档位和 1，`misc_on_actions` 的 `on_daily` 每日兜底。生产效率上限不设硬封顶
 - 资源线七条的第一档补上 0.5 资源消耗
 - 军事总开关不再误开占领线；一键解锁全部改为一次性
-- 28 条启用/停用决议补三语 `desc`，说明各自产出和结算方式
+- 28 条启用/停用决议补三语 `desc`，说明各自产出和结算方式；后来加的核弹线启用/停用两条和民生、军事、外交政治三个大类总开关六条还没补，三语各缺 8 条
 - 资源线结算重做：三档 10:1（10000→1000 / 500→50 / 50→5）、软上限 10000、按基础设施 5→0 固定目标州（到 9996 或被占才换）
 - 修复紧张度减少线方向、稳定度/战争支持度/意识形态支持率除数（1→100）、模式选择分类可见性与一键解锁重置、作弊科研/特殊项目速度 +1→+10
 - 中文「设备」统一为「装备」
 
 未做：
-- `mod_summary.md` 已过时，内容被本文档取代，可以删
+- `mp_cat_debug` 是空分类：categories 里定义了、本地化也有，但没有任何决策挂它，调试项实际都在 `mp_cat_lines` 下；可以删掉定义和本地化键
 - 生产线管理分类的描述没做出来：普通分类不支持 `desc`，动态分类要按国家写 `custom_icon`，做不出通用描述
-- 有 14 条线整条三档都不配 `resources`（agency 一条、autonomy 两条、factory 七条、核弹线一条、核弹生产效率一条），生产不消耗资源，暂时不补
+- 有 12 条线整条三档都不配 `resources`（agency 一条、autonomy 两条、factory 七条、核弹线一条、核弹生产效率一条），生产不消耗资源，暂时不补

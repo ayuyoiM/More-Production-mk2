@@ -1,4 +1,4 @@
-# manpower 组生产线配置（由 tools/import_lines.py 反推，人工核对后使用）
+# manpower 组生产线配置
 
 [[production_line]]
 id = "man"

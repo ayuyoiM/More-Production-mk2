@@ -1,4 +1,4 @@
-# research_point 组生产线配置（由 tools/import_lines.py 反推，人工核对后使用）
+# research_point 组生产线配置
 
 [[production_line]]
 id = "research_point"
