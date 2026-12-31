@@ -91,15 +91,6 @@ mp_cat_cap = {
 		days_reload_time = 0
 		priority = 17
 
-		visible = {
-			NOT = {
-				check_variable = {
-					var = mp_loop_cap
-					value = 999999
-					compare = equals
-				}
-			}
-		}
 
 		complete_effect = {
 			set_variable = {
@@ -117,15 +108,6 @@ mp_cat_cap = {
 		days_reload_time = 0
 		priority = 16
 
-		visible = {
-			NOT = {
-				check_variable = {
-					var = mp_loop_cap
-					value = 999999
-					compare = equals
-				}
-			}
-		}
 
 		complete_effect = {
 			set_variable = {
@@ -143,15 +125,6 @@ mp_cat_cap = {
 		days_reload_time = 0
 		priority = 15
 
-		visible = {
-			NOT = {
-				check_variable = {
-					var = mp_loop_cap
-					value = 999999
-					compare = equals
-				}
-			}
-		}
 
 		complete_effect = {
 			set_variable = {
