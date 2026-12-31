@@ -151,7 +151,7 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
     `tools/lines/resource.toml` 标了 `actions = "manual"`，`common/on_actions/resource_on_actions.txt` 不归生成器管，改资源结算直接改这个文件，别去 toml 里找；`gen.py --check` 也不比对它。当前逻辑：三档 10:1（库存 ≥ 10000 扣 10000 给 1000，≥ 500 扣 500 给 50，≥ 50 扣 50 给 5）、软上限 10000、每个块用国家变量固定一个目标州，按基础设施 5→0 选，州到 9996 或被占才换。大额档要求州资源 < 9001、中额 < 9951、小额 < 9996，保证加完不超 10000。
 
 14. **生产效率增长约 90.5 倍溢出**
-    `production_factory_efficiency_gain_factor` 加到约 9050%（变量 90.5）会翻成负增长，继续加会绕回正数但数值已经错乱，工坊简介里写的 +10000% 归零就是它。生产效率线已拆成 `production_efficiency_gain` 和 `production_efficiency_cap` 两条：增长线在 `mp_loop_cap` 之外再硬封顶 10，解除开关是 `mp_efficiency_cap_released` 旗标，恢复决议立即 clamp 到全局档位和 10，`misc_on_actions` 的 `on_daily` 每日兜底老存档；上限线只受 `mp_loop_cap` 约束，没有硬封顶。`gen.py` 的 `clamp_variable` 支持固定数字 `max` 和 `unless_flag`。
+    `production_factory_efficiency_gain_factor` 加到约 9050%（变量 90.5）会翻成负增长，继续加会绕回正数但数值已经错乱，工坊简介里写的 +10000% 归零就是它。生产效率线已拆成 `production_efficiency_gain` 和 `production_efficiency_cap` 两条：增长线在 `mp_loop_cap` 之外再硬封顶 1，解除开关是 `mp_efficiency_cap_released` 旗标，恢复决议立即 clamp 到全局档位和 1，`misc_on_actions` 的 `on_daily` 每日兜底老存档；上限线只受 `mp_loop_cap` 约束，没有硬封顶。`gen.py` 的 `clamp_variable` 支持固定数字 `max` 和 `unless_flag`。
 
 ## 七、当前状态
 
@@ -176,7 +176,7 @@ on_weekly / on_daily 扫描仓库 → 转换成真实属性 → 扣掉虚拟装�
 - `tools/check.py` 静态校验：括号、逗号、重名精灵、多帧贴图、本地化键覆盖、变量初始化
 - `tools/format_txt.py` 统一 txt 缩进为 tab
 - 上限四档 + 十档微调步长（`mp_loop_cap`，入口是独立的「调整数值」分类 `mp_cat_cap`）：无限制 / 100（+10000%）/ 10（+1000%）/ 1（+100%），默认 10；步长 ±10000% / ±1000% / ±100% / ±10% / ±1%，变量增量依次 100 / 10 / 1 / 0.1 / 0.01，下限 0.01。覆盖模组里全部百分比加成：工厂产出、生产效率、建设速度、情报网增益、破译能力、研究速度、特殊项目速度；特工槽位单独封 +10。科研点、军工组织规模储备这类点数不封，游戏原生资源也不封
-- 生产效率增长另有 10（+1000%）硬封顶，由旗标 `mp_efficiency_cap_released` 控制：默认封顶，解除/恢复决议在 `mp_cat_cap`，解除后只受 `mp_loop_cap` 约束；恢复决议立即 clamp 到全局档位和 10，`misc_on_actions` 的 `on_daily` 每日兜底。生产效率上限不设硬封顶
+- 生产效率增长另有 1（+100%）硬封顶，由旗标 `mp_efficiency_cap_released` 控制：默认封顶，解除/恢复决议在 `mp_cat_cap`，解除后只受 `mp_loop_cap` 约束；恢复决议立即 clamp 到全局档位和 1，`misc_on_actions` 的 `on_daily` 每日兜底。生产效率上限不设硬封顶
 - 资源线七条的第一档补上 0.5 资源消耗
 - 军事总开关不再误开占领线；一键解锁全部改为一次性
 - 28 条启用/停用决议补三语 `desc`，说明各自产出和结算方式

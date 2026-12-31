@@ -328,11 +328,11 @@ type = "clamp_variable"
 var = "more_production_efficiency_gain_factor"
 max = "mp_loop_cap"
 
-# 引擎在 gain modifier 约 90.5 倍处溢出翻符号，额外硬封顶 10（+1000%）；开关解除
+# 引擎在 gain modifier 约 90.5 倍处溢出翻符号，额外硬封顶 1（+100%）；开关解除
 [[production_line.effect]]
 type = "clamp_variable"
 var = "more_production_efficiency_gain_factor"
-max = 10
+max = 1
 unless_flag = "mp_efficiency_cap_released"
 
 [[production_line]]
